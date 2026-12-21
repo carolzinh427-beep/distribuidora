@@ -381,7 +381,7 @@ export function App() {
               onAddToCart={handleAddToCart}
               ageStatus={ageStatus}
             />
-            <AnimatedDivider dividerStyle="liquid" />
+            <AnimatedDivider dividerStyle="liquid-alt" />
 
             {/* 3. Destilados */}
             <HorizontalCategoryRow
@@ -430,7 +430,7 @@ export function App() {
             {/* O que os clientes dizem (5 estrelas) + Receba ofertas */}
             <TestimonialsSection />
 
-            <AnimatedDivider dividerStyle="liquid" />
+            <AnimatedDivider dividerStyle="liquid-alt" />
 
             {/* Localização */}
             <LocationSection />
