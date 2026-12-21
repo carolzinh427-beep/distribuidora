@@ -15,6 +15,7 @@ import { AgeGateModal } from './components/AgeGateModal';
 import { Header } from './components/Header';
 import { HeroBanner } from './components/HeroBanner';
 import { HighlightsStrip } from './components/HighlightsStrip';
+import { ExperienceShowcaseSection } from './components/ExperienceShowcaseSection';
 import { HorizontalCategoryRow } from './components/HorizontalCategoryRow';
 import { AnimatedDivider } from './components/AnimatedDivider';
 import { CookieConsentBanner } from './components/CookieConsentBanner';
@@ -395,6 +396,12 @@ export function App() {
                 Ver Catálogo Completo
               </button>
             </div>
+
+            {/* 4 Banners + Banner Largo Peça GELANDO */}
+            <ExperienceShowcaseSection
+              onNavigate={(route) => navigate(route)}
+              onOpenPromos={() => setPromoStoriesOpen(true)}
+            />
 
             <AnimatedDivider dividerStyle="drink" />
 
