@@ -190,16 +190,16 @@ export const TestimonialsSection: React.FC = () => {
           </p>
         </div>
 
-        {/* Album Rail com Drinks saindo de dentro dos cards */}
-        <div className="mt-10 flex items-center justify-start overflow-x-auto pb-8 pt-6 no-scrollbar md:justify-center md:overflow-visible">
-          <div className="flex items-center px-4 md:px-0">
+        {/* Album Rail com Drinks saindo de dentro dos cards (desktop e mobile) */}
+        <div className="mt-10 flex items-center justify-start overflow-x-auto pb-10 pt-8 no-scrollbar lg:justify-center lg:overflow-visible">
+          <div className="flex items-center px-6 lg:px-10">
             {HOME_TESTIMONIALS.map((item, idx) => {
               const isActive = activeIndex === idx;
               const offset = idx - activeIndex;
               const isDarkSleeve = item.sleeveBg.includes('text-white');
 
-              const rotateDeg = isActive ? 0 : offset * 3.5;
-              const translateY = isActive ? -14 : Math.abs(offset) * 6;
+              const rotateDeg = isActive ? 0 : offset * 3;
+              const translateY = isActive ? -12 : Math.abs(offset) * 5;
 
               return (
                 <button
@@ -210,21 +210,21 @@ export const TestimonialsSection: React.FC = () => {
                   onClick={() => setActiveIndex(idx)}
                   style={{
                     transform: `translateY(${translateY}px) rotate(${rotateDeg}deg) scale(${
-                      isActive ? 1.05 : 0.96
+                      isActive ? 1.04 : 0.96
                     })`,
                     zIndex: isActive ? 30 : 20 - Math.abs(offset),
                   }}
-                  className={`group relative flex h-[250px] w-[230px] shrink-0 cursor-pointer text-left transition-all duration-500 ease-out focus:outline-none sm:h-[265px] sm:w-[250px] ${
-                    idx > 0 ? '-ml-10 sm:-ml-12 md:-ml-14' : ''
-                  } ${isActive ? 'mx-4 sm:mx-8 md:mx-10' : ''}`}
+                  className={`group relative flex h-[250px] w-[225px] shrink-0 cursor-pointer text-left transition-all duration-500 ease-out focus:outline-none sm:h-[265px] sm:w-[245px] ${
+                    idx > 0 ? '-ml-8 sm:-ml-10 lg:-ml-12' : ''
+                  } ${isActive ? 'ml-2 mr-24 sm:ml-6 sm:mr-28 lg:ml-6 lg:mr-32' : ''}`}
                 >
-                  {/* Drink estilizado escondido dentro do card que desliza para fora ao ativar */}
+                  {/* Drink estilizado saindo de dentro do card (visível no desktop e mobile) */}
                   <div
                     aria-hidden="true"
-                    className={`pointer-events-none absolute top-1/2 right-0 -translate-y-1/2 transition-all duration-500 ease-out ${
+                    className={`pointer-events-none absolute top-1/2 right-0 z-0 -translate-y-1/2 transition-all duration-500 ease-out ${
                       isActive
-                        ? 'translate-x-16 rotate-6 opacity-100 sm:translate-x-20'
-                        : 'translate-x-0 rotate-0 opacity-0'
+                        ? 'translate-x-[88%] rotate-6 scale-105 opacity-100'
+                        : 'translate-x-0 rotate-0 scale-90 opacity-0'
                     }`}
                   >
                     <PeekDrinkIllustration type={item.drinkType} />
