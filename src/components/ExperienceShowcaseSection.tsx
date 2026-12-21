@@ -58,14 +58,20 @@ export const ExperienceShowcaseSection: React.FC<ExperienceShowcaseSectionProps>
             className="group relative flex h-36 cursor-pointer items-center overflow-hidden bg-[#E61E43] text-left text-white shadow-sm transition hover:-translate-y-0.5"
           >
             <img
-              src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=600&q=80"
-              alt="Pedido Rápido"
+              src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80"
+              alt=""
               loading="lazy"
-              className="absolute right-0 top-0 h-full w-3/5 object-cover transition-transform duration-500 group-hover:scale-105"
+              className="absolute right-0 top-0 h-full w-[62%] object-cover object-center transition-transform duration-500 group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#E61E43] via-[#E61E43]/95 to-transparent" />
+            <div
+              className="pointer-events-none absolute inset-0"
+              style={{
+                background:
+                  'linear-gradient(90deg, #E61E43 0%, #E61E43 38%, rgba(230,30,67,0.72) 56%, rgba(230,30,67,0) 82%)',
+              }}
+            />
             <div className="relative z-10 px-5">
-              <h3 className="font-display text-xl font-black leading-tight text-white">
+              <h3 className="font-display text-xl font-black leading-tight text-white drop-shadow-sm">
                 Pedido
                 <br />
                 Rápido
@@ -80,14 +86,20 @@ export const ExperienceShowcaseSection: React.FC<ExperienceShowcaseSectionProps>
             className="group relative flex h-36 cursor-pointer items-center overflow-hidden bg-[#0B1E3D] text-left text-white shadow-sm transition hover:-translate-y-0.5"
           >
             <img
-              src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=600&q=80"
-              alt="Calculadora de Bebidas"
+              src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=800&q=80"
+              alt=""
               loading="lazy"
-              className="absolute right-0 top-0 h-full w-3/5 object-cover transition-transform duration-500 group-hover:scale-105"
+              className="absolute right-0 top-0 h-full w-[62%] object-cover object-center transition-transform duration-500 group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#0B1E3D] via-[#0B1E3D]/95 to-transparent" />
+            <div
+              className="pointer-events-none absolute inset-0"
+              style={{
+                background:
+                  'linear-gradient(90deg, #0B1E3D 0%, #0B1E3D 38%, rgba(11,30,61,0.75) 56%, rgba(11,30,61,0) 84%)',
+              }}
+            />
             <div className="relative z-10 px-5">
-              <h3 className="font-display text-xl font-black leading-tight text-white">
+              <h3 className="font-display text-xl font-black leading-tight text-white drop-shadow-sm">
                 Calculadora
                 <br />
                 de Bebidas
@@ -102,14 +114,22 @@ export const ExperienceShowcaseSection: React.FC<ExperienceShowcaseSectionProps>
             className="group relative flex h-36 cursor-pointer items-center overflow-hidden bg-[#65A30D] text-left text-white shadow-sm transition hover:-translate-y-0.5"
           >
             <img
-              src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=600&q=80"
-              alt="Drinks"
+              src="https://images.unsplash.com/photo-1551538827-9c037cb4f32a?auto=format&fit=crop&w=800&q=80"
+              alt=""
               loading="lazy"
-              className="absolute right-0 top-0 h-full w-3/5 object-cover transition-transform duration-500 group-hover:scale-105"
+              className="absolute right-0 top-0 h-full w-[62%] object-cover object-center transition-transform duration-500 group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#65A30D] via-[#65A30D]/90 to-transparent" />
+            <div
+              className="pointer-events-none absolute inset-0"
+              style={{
+                background:
+                  'linear-gradient(90deg, #65A30D 0%, #65A30D 36%, rgba(101,163,13,0.72) 55%, rgba(101,163,13,0) 82%)',
+              }}
+            />
             <div className="relative z-10 px-5">
-              <h3 className="font-display text-2xl font-black text-white">Drinks</h3>
+              <h3 className="font-display text-2xl font-black text-white drop-shadow-sm">
+                Drinks
+              </h3>
             </div>
           </button>
         </div>
@@ -133,15 +153,14 @@ export const ExperienceShowcaseSection: React.FC<ExperienceShowcaseSectionProps>
             </span>
           </div>
 
-          {/* Centro Imagem Gelo e Bebidas */}
-          <div className="relative h-40 overflow-hidden bg-sky-200 md:col-span-4 md:h-auto">
+          {/* Centro Imagem Real de Gelo */}
+          <div className="relative h-44 overflow-hidden bg-sky-100 md:col-span-4 md:h-auto">
             <img
-              src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=900&q=80"
-              alt="Bebidas na caixa com muito gelo"
+              src="/images/gelo.jpg"
+              alt="Cubos de gelo cristalinos"
               loading="lazy"
               className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-sky-500/20" />
           </div>
 
           {/* Direita Azul Gelo */}

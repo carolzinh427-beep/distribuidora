@@ -506,7 +506,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     flavorProfile: ['100% Filtrado', 'Sem Odor', 'Derretimento Lento'],
     servingSuggestions: 'Indicado tanto para gelar cervejas no cooler quanto para consumo direto em copos e taças de drinks.',
     price: 16.9,
-    image: 'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=800&q=80',
+    image: '/images/gelo.jpg',
     chilled: true,
     inStock: true,
   },

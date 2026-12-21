@@ -93,8 +93,7 @@ export const ARTICLES: Article[] = [
     excerpt:
       'Você sabia que o gelo não é apenas um "acessório" do coquetel? Muito além de resfriar a bebida, o gelo desempenha um papel...',
     date: '30/01/2026',
-    coverImage:
-      'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=1200&q=80',
+    coverImage: '/images/gelo.jpg',
     sections: [
       {
         paragraphs: [
