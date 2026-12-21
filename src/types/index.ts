@@ -11,6 +11,14 @@ export type CategoryId =
   | 'sucos'
   | 'gelo-acessorios';
 
+export type HomeSectionKey =
+  | 'promocao'
+  | 'cervejas'
+  | 'destilados'
+  | 'sem-alcool'
+  | 'sucos'
+  | 'aguas';
+
 export interface CategoryInfo {
   id: CategoryId;
   name: string;
@@ -71,6 +79,34 @@ export interface CheckoutFormData {
   notes: string;
 }
 
+export interface OrderRecord {
+  id: string;
+  createdAt: string;
+  items: CartItem[];
+  subtotal: number;
+  discount: number;
+  deliveryFee: number;
+  total: number;
+  couponCode?: string;
+  customerName: string;
+  customerCpf: string;
+  customerPhone: string;
+  addressSummary: string;
+  pixTxid: string;
+  pixMode: 'DEMO' | 'LIVE';
+}
+
+export interface UserAccount {
+  id: string;
+  fullName: string;
+  email: string;
+  cpf: string;
+  phone: string;
+  passwordHash: string;
+  createdAt: string;
+  orders: OrderRecord[];
+}
+
 export type AgeStatus = 'unverified' | 'adult' | 'underage';
 
-export type ActiveView = 'store' | 'checkout' | 'admin';
+export type ActiveRoute = '/' | '/bebidas' | '/checkout' | '/conta';

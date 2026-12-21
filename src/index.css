@@ -16,6 +16,12 @@
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
+    background-color: #ffffff;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: #0b1e3d;
   }
 
   h1, h2, h3, h4, .font-display {
@@ -23,7 +29,6 @@
   }
 }
 
-/* Custom subtle scrollbars for horizontal category nav */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -33,12 +38,8 @@
 }
 
 @keyframes modalFadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 @keyframes modalScaleIn {
@@ -53,11 +54,16 @@
 }
 
 @keyframes slideInRight {
-  from {
-    transform: translateX(100%);
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes dividerSweep {
+  0% {
+    transform: translateX(-100%);
   }
-  to {
-    transform: translateX(0);
+  100% {
+    transform: translateX(300%);
   }
 }
 
@@ -86,6 +92,10 @@
 
 .animate-drawer-right {
   animation: slideInRight 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-divider-sweep {
+  animation: dividerSweep 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
 .animate-pulse-ring {

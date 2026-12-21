@@ -1,22 +1,14 @@
 import React, { useState } from 'react';
-import {
-  MessageCircle,
-  Clock,
-  Truck,
-  CreditCard,
-  ShieldAlert,
-  X,
-} from 'lucide-react';
+import { MessageCircle, Clock, CreditCard, X } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { STORE_INFO } from '../data/catalog';
-import type { ActiveView, CategoryId } from '../types';
+import type { ActiveRoute } from '../types';
 
 interface FooterProps {
-  onSelectNavCategory: (filter: 'all' | 'destilados' | CategoryId, sectionId?: string) => void;
-  onNavigateView: (view: ActiveView) => void;
+  onNavigate: (route: ActiveRoute, sectionId?: string) => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onSelectNavCategory, onNavigateView }) => {
+export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   const [legalModal, setLegalModal] = useState<'privacy' | 'terms' | null>(null);
 
   const whatsappUrl = `https://wa.me/${STORE_INFO.whatsappNumber}?text=${encodeURIComponent(
@@ -28,19 +20,15 @@ export const Footer: React.FC<FooterProps> = ({ onSelectNavCategory, onNavigateV
       <footer className="bg-[#061226] text-blue-100/85 border-t border-white/10">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
-            {/* Brand & Social */}
+            {/* Marca e Redes */}
             <div>
               <BrandLogo variant="light" />
-              <p className="mt-4 text-sm leading-relaxed text-blue-200/75">
-                Sua distribuidora de bebidas moderna e completa. Variedade, procedência garantida e
-                entrega rápida para todos os momentos.
-              </p>
               <div className="mt-5 flex items-center gap-3">
                 <a
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="WhatsApp Imperial Bebidas"
+                  aria-label="WhatsApp"
                   className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-white transition hover:bg-emerald-500"
                 >
                   <MessageCircle className="h-5 w-5" />
@@ -70,20 +58,19 @@ export const Footer: React.FC<FooterProps> = ({ onSelectNavCategory, onNavigateV
               </div>
             </div>
 
-            {/* Navigation */}
+            {/* Navegação — sem Painel Admin */}
             <div>
               <h3 className="font-display text-sm font-extrabold uppercase tracking-wider text-white">
                 Navegação
               </h3>
               <ul className="mt-4 space-y-2.5 text-sm">
                 {[
-                  { label: 'Início', action: () => { onNavigateView('store'); window.scrollTo({ top: 0, behavior: 'smooth' }); } },
-                  { label: 'Todas as Bebidas', action: () => onSelectNavCategory('all', 'catalogo') },
-                  { label: 'Cervejas Geladas', action: () => onSelectNavCategory('cervejas', 'catalogo') },
-                  { label: 'Destilados Premium', action: () => onSelectNavCategory('destilados', 'catalogo') },
-                  { label: 'Vinhos & Espumantes', action: () => onSelectNavCategory('vinhos', 'catalogo') },
-                  { label: 'Ofertas & Combos', action: () => { onNavigateView('store'); setTimeout(() => document.getElementById('ofertas')?.scrollIntoView({ behavior: 'smooth' }), 50); } },
-                  { label: 'Painel Administrativo', action: () => onNavigateView('admin') },
+                  { label: 'Início', action: () => onNavigate('/') },
+                  { label: 'Promoção da Semana', action: () => onNavigate('/', 'promocao') },
+                  { label: 'Cervejas', action: () => onNavigate('/', 'cervejas') },
+                  { label: 'Destilados', action: () => onNavigate('/', 'destilados') },
+                  { label: 'Todas as Bebidas', action: () => onNavigate('/bebidas') },
+                  { label: 'Minha Conta', action: () => onNavigate('/conta') },
                 ].map((link) => (
                   <li key={link.label}>
                     <button
@@ -98,10 +85,10 @@ export const Footer: React.FC<FooterProps> = ({ onSelectNavCategory, onNavigateV
               </ul>
             </div>
 
-            {/* Hours & Delivery */}
+            {/* Horários & Entrega */}
             <div>
               <h3 className="font-display text-sm font-extrabold uppercase tracking-wider text-white">
-                Horários & Entrega
+                Horários e Entrega
               </h3>
               <ul className="mt-4 space-y-2.5 text-sm">
                 {STORE_INFO.hours.map((h) => (
@@ -112,20 +99,16 @@ export const Footer: React.FC<FooterProps> = ({ onSelectNavCategory, onNavigateV
                     </span>
                   </li>
                 ))}
-                <li className="flex items-start gap-2 pt-2">
-                  <Truck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
-                  <span>
-                    Entrega em {STORE_INFO.deliveryEstimate}. Frete grátis acima de R${' '}
-                    {STORE_INFO.freeShippingThreshold},00.
-                  </span>
+                <li className="pt-2 text-xs text-blue-200/80">
+                  Frete grátis acima de R$ {STORE_INFO.freeShippingThreshold},00.
                 </li>
               </ul>
             </div>
 
-            {/* Payment & Contact */}
+            {/* Pagamento & Contato */}
             <div>
               <h3 className="font-display text-sm font-extrabold uppercase tracking-wider text-white">
-                Pagamento & Contato
+                Pagamento e Contato
               </h3>
               <div className="mt-4 space-y-3 text-sm">
                 <a
@@ -138,44 +121,25 @@ export const Footer: React.FC<FooterProps> = ({ onSelectNavCategory, onNavigateV
                   {STORE_INFO.whatsappDisplay}
                 </a>
                 <p className="text-xs text-blue-200/70">
-                  <strong className="text-amber-300">Endereço Demonstrativo:</strong>{' '}
-                  {STORE_INFO.demoAddress}
+                  Endereço Demonstrativo: {STORE_INFO.demoAddress}
                 </p>
                 <div className="pt-1">
                   <p className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-white">
                     <CreditCard className="h-4 w-4 text-[#F43F5E]" />
                     Formas de Pagamento
                   </p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {['PIX (Site)', 'Crédito', 'Débito', 'Dinheiro'].map((pm) => (
-                      <span
-                        key={pm}
-                        className="rounded-md bg-white/10 px-2.5 py-1 text-xs font-semibold text-white"
-                      >
-                        {pm}
-                      </span>
-                    ))}
-                  </div>
+                  <p className="text-xs text-blue-200/80">PIX, Crédito, Débito e Dinheiro</p>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* 18+ Warning Strip */}
-          <div className="mt-10 flex flex-col items-center justify-between gap-4 rounded-2xl border border-amber-400/20 bg-amber-500/10 px-5 py-4 text-center sm:flex-row sm:text-left">
-            <div className="flex items-center gap-3">
-              <ShieldAlert className="h-6 w-6 shrink-0 text-amber-400" />
-              <p className="text-xs leading-relaxed text-amber-100">
-                <strong>VENDA PROIBIDA PARA MENORES DE 18 ANOS.</strong> Se beber, não dirija.
-                Beba com moderação. É obrigatória a apresentação de documento com foto na entrega
-                de bebidas alcoólicas.
-              </p>
-            </div>
+          <div className="mt-10 rounded-2xl border border-white/10 bg-white/5 px-5 py-4 text-center text-xs text-blue-100/90">
+            VENDA PROIBIDA PARA MENORES DE 18 ANOS. Se beber, não dirija. Beba com moderação.
           </div>
 
-          {/* Bottom Bar */}
           <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-blue-200/60 sm:flex-row">
-            <p>© {new Date().getFullYear()} Imperial Bebidas — Distribuidora & Delivery. Todos os direitos reservados.</p>
+            <p>© {new Date().getFullYear()} Imperial Bebidas. Todos os direitos reservados.</p>
             <div className="flex items-center gap-5">
               <button
                 type="button"
@@ -196,7 +160,6 @@ export const Footer: React.FC<FooterProps> = ({ onSelectNavCategory, onNavigateV
         </div>
       </footer>
 
-      {/* Legal Info Modal */}
       {legalModal && (
         <div
           className="fixed inset-0 z-[90] flex items-center justify-center bg-[#061226]/80 p-4 backdrop-blur-sm animate-modal-backdrop"
@@ -222,36 +185,24 @@ export const Footer: React.FC<FooterProps> = ({ onSelectNavCategory, onNavigateV
               {legalModal === 'privacy' ? (
                 <>
                   <p>
-                    A <strong>Imperial Bebidas</strong> respeita a sua privacidade e trata os dados
-                    informados no checkout (nome, CPF, telefone e endereço) exclusivamente para
-                    emissão de cobrança, verificação legal de maioridade (+18) e entrega do pedido,
-                    em conformidade com a LGPD (Lei nº 13.709/2018).
+                    A Imperial Bebidas trata os dados informados no cadastro e checkout
+                    exclusivamente para processamento de pedidos, verificação legal de maioridade
+                    (+18) e entrega, em conformidade com a LGPD.
                   </p>
                   <p>
-                    Os itens do seu carrinho e preferências de navegação são salvos localmente no
-                    seu navegador para melhorar sua experiência de compra.
-                  </p>
-                  <p>
-                    Enquanto estiver em modo de demonstração, nenhum dado financeiro é transmitido
-                    ou cobrado por instituições bancárias.
+                    Seu login, histórico de compras e carrinho permanecem salvos no navegador para
+                    facilitar futuras compras.
                   </p>
                 </>
               ) : (
                 <>
                   <p>
-                    1. <strong>Restrição de Idade:</strong> A aquisição de bebidas alcoólicas é
-                    permitida exclusivamente para maiores de 18 anos. O entregador poderá solicitar
-                    documento oficial com foto no ato da entrega.
+                    1. A venda de bebidas alcoólicas é estritamente proibida para menores de 18
+                    anos.
                   </p>
                   <p>
-                    2. <strong>Preços e Estoque:</strong> Os valores, ofertas e combos exibidos
-                    estão sujeitos à disponibilidade de estoque e podem ser atualizados pelo painel
-                    administrativo.
-                  </p>
-                  <p>
-                    3. <strong>Pagamento via PIX:</strong> O checkout está estruturado para
-                    integração com gateway PIX oficial. Enquanto não houver credenciais reais
-                    ativas, o QR Code exibido possui caráter estritamente demonstrativo.
+                    2. O comprovante de pedido emitido no site é válido exclusivamente mediante
+                    apresentação do comprovante de pagamento PIX enviado via WhatsApp.
                   </p>
                 </>
               )}

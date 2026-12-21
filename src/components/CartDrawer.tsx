@@ -5,15 +5,12 @@ import {
   Trash2,
   Plus,
   Minus,
-  Tag,
+  ChevronDown,
+  ChevronUp,
   ArrowRight,
-  Truck,
-  CheckCircle2,
-  AlertCircle,
-  ShieldAlert,
 } from 'lucide-react';
 import type { CartItem, Coupon } from '../types';
-import { AVAILABLE_COUPONS, STORE_INFO } from '../data/catalog';
+import { STORE_INFO } from '../data/catalog';
 import { formatCurrency } from '../utils/format';
 
 interface CartDrawerProps {
@@ -39,6 +36,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
   onRemoveCoupon,
   onProceedToCheckout,
 }) => {
+  const [couponTabOpen, setCouponTabOpen] = useState(false);
   const [couponInput, setCouponInput] = useState('');
   const [couponFeedback, setCouponFeedback] = useState<{ ok: boolean; message: string } | null>(
     null
@@ -47,7 +45,6 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
   if (!isOpen) return null;
 
   const subtotal = items.reduce((acc, item) => acc + item.product.price * item.quantity, 0);
-  const hasAlcohol = items.some((i) => i.product.isAlcoholic);
 
   let discount = 0;
   if (appliedCoupon) {
@@ -64,7 +61,8 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
     appliedCoupon?.type === 'free_shipping' &&
     (!appliedCoupon.minSubtotal || subtotal >= appliedCoupon.minSubtotal);
   const freeShippingByTotal = subtotal >= STORE_INFO.freeShippingThreshold;
-  const deliveryFee = items.length === 0 || freeShippingByCoupon || freeShippingByTotal ? 0 : STORE_INFO.deliveryFee;
+  const deliveryFee =
+    items.length === 0 || freeShippingByCoupon || freeShippingByTotal ? 0 : STORE_INFO.deliveryFee;
   const total = Math.max(0, subtotal - discount + deliveryFee);
 
   const missingForFreeShipping = Math.max(0, STORE_INFO.freeShippingThreshold - subtotal);
@@ -90,14 +88,11 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
         className="flex h-full w-full max-w-md flex-col bg-white shadow-2xl animate-drawer-right"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header */}
+        {/* Cabeçalho */}
         <div className="flex items-center justify-between bg-[#0B1E3D] px-5 py-4 text-white">
           <div className="flex items-center gap-2.5">
-            <ShoppingCart className="h-5 w-5 text-[#F43F5E]" />
-            <h2 className="font-display text-lg font-extrabold">Seu Carrinho</h2>
-            <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-bold">
-              {items.reduce((sum, i) => sum + i.quantity, 0)} itens
-            </span>
+            <ShoppingCart className="h-5 w-5 text-[#E61E43]" />
+            <h2 className="font-display text-lg font-extrabold">Carrinho</h2>
           </div>
           <button
             type="button"
@@ -109,22 +104,24 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
           </button>
         </div>
 
-        {/* Free Shipping Progress */}
+        {/* Barra de Frete Grátis acima de R$ 180 */}
         {items.length > 0 && (
-          <div className="border-b border-slate-100 bg-slate-50 px-5 py-3">
-            <div className="flex items-center justify-between text-xs font-semibold">
+          <div className="border-b border-slate-100 bg-white px-5 py-3">
+            <p className="text-xs font-semibold text-slate-600">
               {deliveryFee === 0 ? (
-                <span className="inline-flex items-center gap-1.5 text-emerald-700">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-                  Frete Grátis liberado para este pedido!
+                <span className="font-bold text-emerald-700">
+                  Frete grátis acima de R$ {STORE_INFO.freeShippingThreshold},00 liberado
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1.5 text-slate-600">
-                  <Truck className="h-4 w-4 text-[#E61E43]" />
-                  Faltam <strong className="text-[#0B1E3D]">{formatCurrency(missingForFreeShipping)}</strong> para Frete Grátis
-                </span>
+                <>
+                  Faltam{' '}
+                  <strong className="text-[#0B1E3D]">
+                    {formatCurrency(missingForFreeShipping)}
+                  </strong>{' '}
+                  para frete grátis
+                </>
               )}
-            </div>
+            </p>
             <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
               <div
                 className={`h-full rounded-full transition-all duration-300 ${
@@ -136,25 +133,20 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
           </div>
         )}
 
-        {/* Items List */}
+        {/* Itens */}
         <div className="flex-1 overflow-y-auto px-5 py-4">
           {items.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center text-center">
-              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-slate-100 text-slate-400">
-                <ShoppingCart className="h-8 w-8" />
-              </div>
-              <h3 className="mt-4 font-display text-lg font-bold text-[#0B1E3D]">
+              <ShoppingCart className="h-10 w-10 text-slate-300" />
+              <p className="mt-4 font-display text-lg font-bold text-[#0B1E3D]">
                 Seu carrinho está vazio
-              </h3>
-              <p className="mt-1.5 max-w-xs text-xs text-slate-500">
-                Explore nosso catálogo de cervejas geladas, destilados, vinhos e combos especiais!
               </p>
               <button
                 type="button"
                 onClick={onClose}
-                className="mt-6 cursor-pointer rounded-xl bg-[#E61E43] px-5 py-3 text-xs font-extrabold uppercase tracking-wide text-white transition hover:bg-[#C81235]"
+                className="mt-5 cursor-pointer rounded-xl bg-[#E61E43] px-5 py-3 text-xs font-extrabold uppercase tracking-wider text-white transition hover:bg-[#C81235]"
               >
-                Explorar Bebidas
+                Ver Bebidas
               </button>
             </div>
           ) : (
@@ -162,12 +154,12 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               {items.map(({ product, quantity }) => (
                 <div
                   key={product.id}
-                  className="flex gap-3.5 rounded-2xl border border-slate-200/80 bg-white p-3 shadow-xs"
+                  className="flex gap-3.5 rounded-2xl border border-slate-200 bg-white p-3"
                 >
                   <img
                     src={product.image}
                     alt={product.name}
-                    className="h-20 w-20 shrink-0 rounded-xl object-cover bg-slate-100"
+                    className="h-20 w-20 shrink-0 rounded-xl object-cover bg-slate-50"
                   />
                   <div className="flex flex-1 flex-col justify-between">
                     <div className="flex items-start justify-between gap-2">
@@ -212,119 +204,103 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                         </button>
                       </div>
 
-                      <span className="font-display text-sm font-extrabold text-[#0B1E3D]">
+                      <span className="font-display text-sm font-extrabold text-[#E61E43]">
                         {formatCurrency(product.price * quantity)}
                       </span>
                     </div>
                   </div>
                 </div>
               ))}
-
-              {hasAlcohol && (
-                <div className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-[11px] text-amber-900">
-                  <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
-                  <span>
-                    Este pedido contém bebidas alcoólicas. A validação de maioridade (+18) será
-                    exigida no checkout e na entrega.
-                  </span>
-                </div>
-              )}
             </div>
           )}
         </div>
 
-        {/* Footer: Coupon + Summary + Checkout CTA */}
+        {/* Rodapé do Carrinho: Aba de Cupom + Totais + Continuar para PIX */}
         {items.length > 0 && (
-          <div className="border-t border-slate-200 bg-slate-50 p-5">
-            {/* Coupon Input */}
-            <form onSubmit={handleCouponSubmit} className="mb-3">
-              <label className="mb-1.5 flex items-center gap-1.5 text-xs font-bold text-[#0B1E3D]">
-                <Tag className="h-3.5 w-3.5 text-[#E61E43]" />
-                Cupom de Desconto
-              </label>
-              {appliedCoupon ? (
-                <div className="flex items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs">
-                  <span className="font-bold text-emerald-800">
-                    {appliedCoupon.code} — {appliedCoupon.description}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onRemoveCoupon();
-                      setCouponFeedback(null);
-                    }}
-                    className="cursor-pointer font-bold text-rose-600 hover:underline"
-                  >
-                    Remover
-                  </button>
-                </div>
-              ) : (
-                <>
-                  <div className="flex gap-2">
-                    <input
-                      type="text"
-                      value={couponInput}
-                      onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
-                      placeholder="Ex: IMPERIAL10"
-                      className="flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold uppercase text-[#0B1E3D] placeholder:text-slate-400 focus:border-[#0B1E3D] focus:outline-none"
-                    />
-                    <button
-                      type="submit"
-                      className="cursor-pointer rounded-xl bg-[#0B1E3D] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#132C56]"
-                    >
-                      Aplicar
-                    </button>
-                  </div>
-                  <div className="mt-1.5 flex flex-wrap gap-1.5">
-                    {AVAILABLE_COUPONS.map((c) => (
+          <div className="border-t border-slate-200 bg-white p-5">
+            {/* Aba de Cupom (integrável com o futuro painel admin) */}
+            <div className="mb-4 rounded-2xl border border-slate-200">
+              <button
+                type="button"
+                onClick={() => setCouponTabOpen((v) => !v)}
+                className="flex w-full cursor-pointer items-center justify-between px-4 py-3 text-xs font-bold text-[#0B1E3D]"
+              >
+                <span>
+                  {appliedCoupon ? `Cupom aplicado: ${appliedCoupon.code}` : 'Cupom de desconto'}
+                </span>
+                {couponTabOpen ? (
+                  <ChevronUp className="h-4 w-4 text-slate-400" />
+                ) : (
+                  <ChevronDown className="h-4 w-4 text-slate-400" />
+                )}
+              </button>
+
+              {couponTabOpen && (
+                <div className="border-t border-slate-100 px-4 py-3">
+                  {appliedCoupon ? (
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-semibold text-emerald-700">
+                        {appliedCoupon.code} — {appliedCoupon.description}
+                      </span>
                       <button
-                        key={c.code}
                         type="button"
                         onClick={() => {
-                          const res = onApplyCoupon(c.code);
-                          setCouponFeedback(res);
+                          onRemoveCoupon();
+                          setCouponFeedback(null);
                         }}
-                        className="cursor-pointer rounded-md border border-slate-200 bg-white px-2 py-0.5 font-mono text-[10px] font-bold text-slate-600 hover:border-[#E61E43] hover:text-[#E61E43]"
+                        className="cursor-pointer font-bold text-[#E61E43] hover:underline"
                       >
-                        {c.code}
+                        Remover
                       </button>
-                    ))}
-                  </div>
-                </>
+                    </div>
+                  ) : (
+                    <form onSubmit={handleCouponSubmit} className="space-y-2">
+                      <div className="flex gap-2">
+                        <input
+                          type="text"
+                          value={couponInput}
+                          onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
+                          placeholder="Digite seu cupom"
+                          className="flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold uppercase text-[#0B1E3D] focus:border-[#0B1E3D] focus:outline-none"
+                        />
+                        <button
+                          type="submit"
+                          className="cursor-pointer rounded-xl bg-[#0B1E3D] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#132C56]"
+                        >
+                          Aplicar
+                        </button>
+                      </div>
+                      {couponFeedback && (
+                        <p
+                          className={`text-[11px] font-semibold ${
+                            couponFeedback.ok ? 'text-emerald-700' : 'text-[#E61E43]'
+                          }`}
+                        >
+                          {couponFeedback.message}
+                        </p>
+                      )}
+                    </form>
+                  )}
+                </div>
               )}
+            </div>
 
-              {couponFeedback && !appliedCoupon && (
-                <p
-                  className={`mt-1.5 flex items-center gap-1 text-[11px] font-semibold ${
-                    couponFeedback.ok ? 'text-emerald-600' : 'text-rose-600'
-                  }`}
-                >
-                  <AlertCircle className="h-3.5 w-3.5" />
-                  {couponFeedback.message}
-                </p>
-              )}
-            </form>
-
-            {/* Totals */}
-            <div className="space-y-1.5 border-t border-slate-200 pt-3 text-sm">
+            {/* Resumo de Valores */}
+            <div className="space-y-1.5 text-sm">
               <div className="flex justify-between text-slate-600">
                 <span>Subtotal</span>
                 <span className="font-semibold text-[#0B1E3D]">{formatCurrency(subtotal)}</span>
               </div>
               {discount > 0 && (
                 <div className="flex justify-between text-emerald-700">
-                  <span>Desconto ({appliedCoupon?.code})</span>
+                  <span>Desconto</span>
                   <span className="font-bold">- {formatCurrency(discount)}</span>
                 </div>
               )}
               <div className="flex justify-between text-slate-600">
                 <span>Entrega</span>
                 <span className="font-semibold text-[#0B1E3D]">
-                  {deliveryFee === 0 ? (
-                    <span className="font-bold text-emerald-600">Grátis</span>
-                  ) : (
-                    formatCurrency(deliveryFee)
-                  )}
+                  {deliveryFee === 0 ? 'Grátis' : formatCurrency(deliveryFee)}
                 </span>
               </div>
               <div className="flex items-baseline justify-between border-t border-slate-200 pt-2.5">
@@ -338,9 +314,9 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
             <button
               type="button"
               onClick={onProceedToCheckout}
-              className="mt-4 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#E61E43] px-5 py-4 text-sm font-extrabold uppercase tracking-wide text-white shadow-lg shadow-rose-600/25 transition hover:bg-[#C81235] active:scale-[0.98]"
+              className="mt-4 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#E61E43] px-5 py-4 text-sm font-extrabold uppercase tracking-wider text-white shadow-lg shadow-rose-600/25 transition hover:bg-[#C81235] active:scale-[0.98]"
             >
-              FINALIZAR COMPRA
+              CONTINUAR
               <ArrowRight className="h-4 w-4" />
             </button>
           </div>
