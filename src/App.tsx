@@ -163,6 +163,10 @@ export function App() {
   };
 
   const handleAddToCart = (product: Product, quantity = 1) => {
+    if (product.isAlcoholic && ageStatus === 'underage') {
+      showToast('Bloqueado: venda de bebidas alcoólicas proibida para menores de 18 anos.');
+      return;
+    }
     if (product.isAlcoholic && ageStatus !== 'adult') {
       setShowAgeGate(true);
       return;
@@ -180,6 +184,13 @@ export function App() {
   };
 
   const handleUpdateQty = (productId: string, delta: number) => {
+    if (delta > 0 && ageStatus === 'underage') {
+      const target = cart.find((i) => i.product.id === productId);
+      if (target?.product.isAlcoholic) {
+        showToast('Bloqueado: venda de bebidas alcoólicas proibida para menores de 18 anos.');
+        return;
+      }
+    }
     setCart((prev) =>
       prev
         .map((i) => (i.product.id === productId ? { ...i, quantity: i.quantity + delta } : i))
@@ -277,7 +288,11 @@ export function App() {
       (item) => !(item.product.isAlcoholic && ageStatus === 'underage')
     );
     if (allowedItems.length === 0) {
-      setShowAgeGate(true);
+      if (ageStatus === 'underage') {
+        showToast('Bloqueado: bebidas alcoólicas não podem ser adicionadas por menores de 18 anos.');
+      } else {
+        setShowAgeGate(true);
+      }
       return;
     }
     setCart((prev) => {

@@ -166,27 +166,29 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                 </div>
               </div>
 
-              <div className="flex items-center border border-slate-300 bg-white">
-                <button
-                  type="button"
-                  onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                  className="flex h-10 w-10 cursor-pointer items-center justify-center text-[#0B1E3D] transition hover:bg-slate-100"
-                  aria-label="Diminuir quantidade"
-                >
-                  <Minus className="h-4 w-4" />
-                </button>
-                <span className="w-10 text-center font-display text-base font-extrabold text-[#0B1E3D]">
-                  {quantity}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setQuantity((q) => q + 1)}
-                  className="flex h-10 w-10 cursor-pointer items-center justify-center text-[#0B1E3D] transition hover:bg-slate-100"
-                  aria-label="Aumentar quantidade"
-                >
-                  <Plus className="h-4 w-4" />
-                </button>
-              </div>
+              {!isRestricted && (
+                <div className="flex items-center border border-slate-300 bg-white">
+                  <button
+                    type="button"
+                    onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                    className="flex h-10 w-10 cursor-pointer items-center justify-center text-[#0B1E3D] transition hover:bg-slate-100"
+                    aria-label="Diminuir quantidade"
+                  >
+                    <Minus className="h-4 w-4" />
+                  </button>
+                  <span className="w-10 text-center font-display text-base font-extrabold text-[#0B1E3D]">
+                    {quantity}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setQuantity((q) => q + 1)}
+                    className="flex h-10 w-10 cursor-pointer items-center justify-center text-[#0B1E3D] transition hover:bg-slate-100"
+                    aria-label="Aumentar quantidade"
+                  >
+                    <Plus className="h-4 w-4" />
+                  </button>
+                </div>
+              )}
             </div>
 
             <div className="mt-4">
@@ -199,9 +201,9 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                   Produto indisponível
                 </button>
               ) : isRestricted ? (
-                <div className="flex items-center justify-center gap-2 border border-amber-200 bg-amber-50 px-4 py-3.5 text-xs font-bold text-amber-900">
-                  <Lock className="h-4 w-4 text-amber-600" />
-                  Venda proibida para menores de 18 anos.
+                <div className="flex items-center justify-center gap-2 border border-[#E61E43] bg-rose-50 px-4 py-3.5 text-xs font-bold text-[#E61E43]">
+                  <Lock className="h-4 w-4 shrink-0" />
+                  Bloqueado: venda de bebidas alcoólicas proibida para menores de 18 anos.
                 </div>
               ) : (
                 <button

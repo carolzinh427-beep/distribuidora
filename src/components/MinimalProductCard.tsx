@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ShoppingCart, Plus, Minus, Check } from 'lucide-react';
+import { ShoppingCart, Plus, Minus, Check, Lock } from 'lucide-react';
 import type { Product } from '../types';
 import { formatCurrency } from '../utils/format';
 
@@ -24,7 +24,11 @@ export const MinimalProductCard: React.FC<MinimalProductCardProps> = ({
 
   const handleAdd = (e: React.MouseEvent) => {
     e.stopPropagation();
-    if (isRestricted || !product.inStock) return;
+    if (!product.inStock) return;
+    if (isRestricted) {
+      onAddToCart(product, quantity);
+      return;
+    }
     onAddToCart(product, quantity);
     setJustAdded(true);
     setTimeout(() => {
@@ -78,11 +82,16 @@ export const MinimalProductCard: React.FC<MinimalProductCardProps> = ({
           className="mt-4 flex items-center justify-between gap-2"
           onClick={(e) => e.stopPropagation()}
         >
-          <div className="flex items-center border border-slate-300 bg-white">
+          <div
+            className={`flex items-center border bg-white ${
+              isRestricted ? 'border-slate-200 opacity-50' : 'border-slate-300'
+            }`}
+          >
             <button
               type="button"
+              disabled={isRestricted}
               onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-              className="flex h-9 w-8 cursor-pointer items-center justify-center text-[#0B1E3D] transition hover:bg-slate-100"
+              className="flex h-9 w-8 cursor-pointer items-center justify-center text-[#0B1E3D] transition hover:bg-slate-100 disabled:cursor-not-allowed"
               aria-label="Diminuir quantidade"
             >
               <Minus className="h-3.5 w-3.5" />
@@ -92,8 +101,9 @@ export const MinimalProductCard: React.FC<MinimalProductCardProps> = ({
             </span>
             <button
               type="button"
+              disabled={isRestricted}
               onClick={() => setQuantity((q) => q + 1)}
-              className="flex h-9 w-8 cursor-pointer items-center justify-center text-[#0B1E3D] transition hover:bg-slate-100"
+              className="flex h-9 w-8 cursor-pointer items-center justify-center text-[#0B1E3D] transition hover:bg-slate-100 disabled:cursor-not-allowed"
               aria-label="Aumentar quantidade"
             >
               <Plus className="h-3.5 w-3.5" />
@@ -103,13 +113,28 @@ export const MinimalProductCard: React.FC<MinimalProductCardProps> = ({
           <button
             type="button"
             onClick={handleAdd}
-            disabled={isRestricted || !product.inStock}
-            aria-label={`Adicionar ${quantity} unidade(s) de ${product.name} ao carrinho`}
-            className={`flex h-9 w-11 shrink-0 cursor-pointer items-center justify-center text-white transition-all active:scale-95 disabled:cursor-not-allowed disabled:bg-slate-300 ${
-              justAdded ? 'bg-emerald-600' : 'bg-[#E61E43] hover:bg-[#C81235]'
+            disabled={!product.inStock}
+            title={
+              isRestricted
+                ? 'Venda proibida para menores de 18 anos'
+                : `Adicionar ${quantity} unidade(s) ao carrinho`
+            }
+            aria-label={
+              isRestricted
+                ? `${product.name} bloqueado para menores de 18 anos`
+                : `Adicionar ${quantity} unidade(s) de ${product.name} ao carrinho`
+            }
+            className={`flex h-9 w-11 shrink-0 items-center justify-center text-white transition-all disabled:cursor-not-allowed disabled:bg-slate-300 ${
+              isRestricted
+                ? 'cursor-not-allowed bg-slate-400'
+                : justAdded
+                  ? 'cursor-pointer bg-emerald-600'
+                  : 'cursor-pointer bg-[#E61E43] hover:bg-[#C81235] active:scale-95'
             }`}
           >
-            {justAdded ? (
+            {isRestricted ? (
+              <Lock className="h-4 w-4" />
+            ) : justAdded ? (
               <Check className="h-4 w-4" />
             ) : (
               <ShoppingCart className="h-4 w-4" />
