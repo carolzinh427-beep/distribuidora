@@ -106,6 +106,19 @@
   }
 }
 
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-slow-spin {
+  animation: slowSpin 7s linear infinite;
+}
+
 .animate-modal-backdrop {
   animation: modalFadeIn 0.22s ease-out forwards;
 }
