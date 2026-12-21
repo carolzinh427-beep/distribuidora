@@ -14,8 +14,10 @@ import type {
 import { AgeGateModal } from './components/AgeGateModal';
 import { Header } from './components/Header';
 import { HeroBanner } from './components/HeroBanner';
+import { HighlightsStrip } from './components/HighlightsStrip';
 import { HorizontalCategoryRow } from './components/HorizontalCategoryRow';
 import { AnimatedDivider } from './components/AnimatedDivider';
+import { CookieConsentBanner } from './components/CookieConsentBanner';
 import { AllDrinksPage } from './components/AllDrinksPage';
 import { AccountPage } from './components/AccountPage';
 import { SupplierSplitSection } from './components/SupplierSplitSection';
@@ -334,6 +336,18 @@ export function App() {
           <>
             <HeroBanner />
 
+            <HighlightsStrip
+              onSelectCategory={(target) => {
+                if (target === 'bebidas') {
+                  navigate('/bebidas');
+                } else {
+                  document.getElementById(target)?.scrollIntoView({ behavior: 'smooth' });
+                }
+              }}
+            />
+
+            <AnimatedDivider dividerStyle="liquid" />
+
             {/* 1. Promoções da Semana */}
             <HorizontalCategoryRow
               id="promocao"
@@ -343,7 +357,7 @@ export function App() {
               onAddToCart={handleAddToCart}
               ageStatus={ageStatus}
             />
-            <AnimatedDivider />
+            <AnimatedDivider dividerStyle="drink" />
 
             {/* 2. Cervejas */}
             <HorizontalCategoryRow
@@ -354,7 +368,7 @@ export function App() {
               onAddToCart={handleAddToCart}
               ageStatus={ageStatus}
             />
-            <AnimatedDivider />
+            <AnimatedDivider dividerStyle="liquid" />
 
             {/* 3. Destilados */}
             <HorizontalCategoryRow
@@ -377,17 +391,17 @@ export function App() {
               </button>
             </div>
 
-            <AnimatedDivider />
+            <AnimatedDivider dividerStyle="drink" />
 
             {/* Seção Fornecedora B2B (dividida na vertical mobile e desktop) */}
             <SupplierSplitSection onOpenQuestionnaire={() => navigate('/fornecedor')} />
 
-            <AnimatedDivider />
+            <AnimatedDivider dividerStyle="liquid" />
 
             {/* Seção Trabalhe como nosso Motoboy */}
             <MotoboySection />
 
-            <AnimatedDivider />
+            <AnimatedDivider dividerStyle="drink" />
 
             {/* Localização */}
             <LocationSection />
@@ -460,6 +474,8 @@ export function App() {
       />
 
       <WhatsAppButton />
+
+      <CookieConsentBanner />
 
       {toastMessage && (
         <div className="fixed bottom-20 left-1/2 z-[75] flex -translate-x-1/2 items-center gap-2 bg-[#0B1E3D] px-5 py-3 text-xs font-bold text-white shadow-2xl animate-modal-content">

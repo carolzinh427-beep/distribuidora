@@ -87,6 +87,25 @@
   }
 }
 
+@keyframes liquidDrop {
+  0% {
+    transform: translateY(-8px) scaleY(0.7);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.95;
+    transform: translateY(2px) scaleY(1.1);
+  }
+  80% {
+    opacity: 0.7;
+    transform: translateY(14px) scaleY(0.95);
+  }
+  100% {
+    transform: translateY(20px) scaleY(0.6);
+    opacity: 0;
+  }
+}
+
 .animate-modal-backdrop {
   animation: modalFadeIn 0.22s ease-out forwards;
 }
@@ -106,4 +125,8 @@
 .animate-drink-ghost {
   opacity: 0;
   animation: drinkFloatFade 7s ease-in-out infinite;
+}
+
+.animate-liquid-drop {
+  animation: liquidDrop 2.4s ease-in infinite;
 }

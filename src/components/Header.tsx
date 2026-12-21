@@ -142,12 +142,11 @@ export const Header: React.FC<HeaderProps> = ({
                 <button
                   type="button"
                   onClick={onOpenCart}
-                  className="inline-flex cursor-pointer items-center gap-2 bg-[#E61E43] px-3.5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-white transition hover:bg-[#C81235] active:scale-[0.98]"
+                  className="relative inline-flex cursor-pointer items-center justify-center p-2 text-white transition hover:text-[#F43F5E]"
                   aria-label="Abrir carrinho de compras"
                 >
-                  <ShoppingCart className="h-4 w-4" />
-                  <span className="hidden sm:inline">Carrinho</span>
-                  <span className="flex h-5 min-w-5 items-center justify-center bg-white px-1.5 text-[11px] font-extrabold text-[#0B1E3D]">
+                  <ShoppingCart className="h-6 w-6" />
+                  <span className="absolute -right-1 -top-0.5 flex h-4 min-w-4 items-center justify-center bg-[#E61E43] px-1 text-[10px] font-extrabold leading-none text-white">
                     {cartCount}
                   </span>
                 </button>
