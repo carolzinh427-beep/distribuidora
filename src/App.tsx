@@ -26,9 +26,11 @@ import { SupplierPage } from './components/SupplierPage';
 import { RecurrentPage } from './components/RecurrentPage';
 import { ArticlesSection } from './components/ArticlesSection';
 import { ArticleDetailPage } from './components/ArticleDetailPage';
+import { TestimonialsSection } from './components/TestimonialsSection';
 import { MotoboySection } from './components/MotoboySection';
 import { ProductModal } from './components/ProductModal';
 import { PromoStoriesModal } from './components/PromoStoriesModal';
+import { SacModal } from './components/SacModal';
 import { CartDrawer } from './components/CartDrawer';
 import { CheckoutPage } from './components/CheckoutPage';
 import { LocationSection } from './components/LocationSection';
@@ -88,6 +90,7 @@ export function App() {
   const [showAgeGate, setShowAgeGate] = useState<boolean>(() => ageStatus === 'unverified');
   const [modalProduct, setModalProduct] = useState<Product | null>(null);
   const [promoStoriesOpen, setPromoStoriesOpen] = useState(false);
+  const [sacOpen, setSacOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
@@ -335,6 +338,7 @@ export function App() {
         cartCount={totalCartItems}
         onOpenCart={() => setCartOpen(true)}
         onOpenPromos={() => setPromoStoriesOpen(true)}
+        onOpenSac={() => setSacOpen(true)}
         activeRoute={activeRoute}
         onNavigate={navigate}
         currentUser={currentUser}
@@ -423,6 +427,11 @@ export function App() {
 
             <AnimatedDivider dividerStyle="drink" />
 
+            {/* O que os clientes dizem (5 estrelas) + Receba ofertas */}
+            <TestimonialsSection />
+
+            <AnimatedDivider dividerStyle="liquid" />
+
             {/* Localização */}
             <LocationSection />
           </>
@@ -497,6 +506,8 @@ export function App() {
         onClose={() => setPromoStoriesOpen(false)}
         onNavigate={(route) => navigate(route)}
       />
+
+      <SacModal isOpen={sacOpen} onClose={() => setSacOpen(false)} />
 
       <CartDrawer
         isOpen={cartOpen}

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ShoppingCart, Menu, X, User, PackageCheck, ChevronDown, Tag, Briefcase } from 'lucide-react';
+import { ShoppingCart, Menu, X, User, PackageCheck, ChevronDown, Tag, Briefcase, Headphones } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { STORE_INFO } from '../data/catalog';
 import type { ActiveRoute, UserAccount } from '../types';
@@ -8,6 +8,7 @@ interface HeaderProps {
   cartCount: number;
   onOpenCart: () => void;
   onOpenPromos: () => void;
+  onOpenSac: () => void;
   activeRoute: ActiveRoute;
   onNavigate: (route: ActiveRoute, sectionId?: string) => void;
   currentUser: UserAccount | null;
@@ -62,6 +63,7 @@ export const Header: React.FC<HeaderProps> = ({
   cartCount,
   onOpenCart,
   onOpenPromos,
+  onOpenSac,
   activeRoute,
   onNavigate,
   currentUser,
@@ -127,6 +129,16 @@ export const Header: React.FC<HeaderProps> = ({
 
               {/* Ações Direita */}
               <div className="flex items-center gap-2 sm:gap-3">
+                {/* Botão SAC */}
+                <button
+                  type="button"
+                  onClick={onOpenSac}
+                  className="hidden sm:inline-flex cursor-pointer items-center gap-1.5 border border-white/20 bg-white/5 px-3 py-2 text-xs font-bold uppercase tracking-wider text-white transition hover:border-[#E61E43] hover:bg-[#E61E43]"
+                >
+                  <Headphones className="h-4 w-4 shrink-0" />
+                  <span>SAC</span>
+                </button>
+
                 {/* Botão de Cupom / Promoções em destaque */}
                 <button
                   type="button"
@@ -294,6 +306,17 @@ export const Header: React.FC<HeaderProps> = ({
                 {item.label}
               </button>
             ))}
+
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onOpenSac();
+              }}
+              className="w-full max-w-xs cursor-pointer border border-white/25 bg-white/10 px-6 py-4 text-center font-display text-base font-extrabold uppercase tracking-[0.14em] text-white backdrop-blur-sm transition hover:border-[#E61E43] hover:bg-[#E61E43]"
+            >
+              SAC — Atendimento
+            </button>
 
             <button
               type="button"
