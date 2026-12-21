@@ -31,6 +31,7 @@ import { MotoboySection } from './components/MotoboySection';
 import { ProductModal } from './components/ProductModal';
 import { PromoStoriesModal } from './components/PromoStoriesModal';
 import { SacModal } from './components/SacModal';
+import { AdminPage } from './components/AdminPage';
 import { CartDrawer } from './components/CartDrawer';
 import { CheckoutPage } from './components/CheckoutPage';
 import { LocationSection } from './components/LocationSection';
@@ -38,6 +39,7 @@ import { Footer } from './components/Footer';
 import { WhatsAppButton } from './components/WhatsAppButton';
 
 const STORAGE_KEYS = {
+  PRODUCTS: 'imperial_admin_products_v1',
   CART: 'imperial_bebidas_cart_v2',
   COUPON: 'imperial_bebidas_coupon_v2',
   ADMIN_COUPONS: 'imperial_admin_coupons',
@@ -64,12 +66,15 @@ function getRouteFromLocation(): ActiveRoute {
   if (path === '/conta') return '/conta';
   if (path === '/fornecedor') return '/fornecedor';
   if (path === '/recorrente') return '/recorrente';
+  if (path === '/admin-imperial') return '/admin-imperial';
   if (path.startsWith('/artigos/')) return path as ActiveRoute;
   return '/';
 }
 
 export function App() {
-  const [products] = useState<Product[]>(INITIAL_PRODUCTS);
+  const [products, setProducts] = useState<Product[]>(() =>
+    loadFromStorage<Product[]>(STORAGE_KEYS.PRODUCTS, INITIAL_PRODUCTS)
+  );
   const [activeRoute, setActiveRoute] = useState<ActiveRoute>(() => getRouteFromLocation());
   const [cart, setCart] = useState<CartItem[]>(() =>
     loadFromStorage<CartItem[]>(STORAGE_KEYS.CART, [])
@@ -104,6 +109,10 @@ export function App() {
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(products));
+  }, [products]);
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(cart));
@@ -324,7 +333,43 @@ export function App() {
     showToast('Itens do pedido adicionados ao carrinho!');
   };
 
+  const handleUpdateProduct = (updated: Product) => {
+    setProducts((prev) => prev.map((p) => (p.id === updated.id ? updated : p)));
+    setCart((prev) =>
+      prev.map((item) =>
+        item.product.id === updated.id ? { ...item, product: updated } : item
+      )
+    );
+  };
+
+  const handleAddProduct = (product: Product) => {
+    setProducts((prev) => [product, ...prev]);
+  };
+
+  const handleDeleteProduct = (id: string) => {
+    setProducts((prev) => prev.filter((p) => p.id !== id));
+    setCart((prev) => prev.filter((i) => i.product.id !== id));
+  };
+
+  const handleResetProducts = () => {
+    setProducts(INITIAL_PRODUCTS);
+  };
+
   const totalCartItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+  // Rota secreta do Painel Administrativo (sem expor botão no site)
+  if (activeRoute === '/admin-imperial') {
+    return (
+      <AdminPage
+        products={products}
+        onUpdateProduct={handleUpdateProduct}
+        onAddProduct={handleAddProduct}
+        onDeleteProduct={handleDeleteProduct}
+        onResetProducts={handleResetProducts}
+        onBackToStore={() => navigate('/')}
+      />
+    );
+  }
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#0B1E3D]">

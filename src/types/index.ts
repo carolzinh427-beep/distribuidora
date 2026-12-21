@@ -130,4 +130,5 @@ export type ActiveRoute =
   | '/conta'
   | '/fornecedor'
   | '/recorrente'
+  | '/admin-imperial'
   | `/artigos/${string}`;
