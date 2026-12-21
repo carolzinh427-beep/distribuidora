@@ -1,12 +1,15 @@
 import React, { useMemo, useState } from 'react';
 import { Search, SlidersHorizontal, X, ArrowLeft } from 'lucide-react';
-import type { Product } from '../types';
+import type { AgeStatus, Product } from '../types';
 import { formatCurrency } from '../utils/format';
 import { AnimatedDivider } from './AnimatedDivider';
+import { MinimalProductCard } from './MinimalProductCard';
 
 interface AllDrinksPageProps {
   products: Product[];
   onOpenModal: (product: Product) => void;
+  onAddToCart: (product: Product, quantity: number) => void;
+  ageStatus: AgeStatus;
   onBackHome: () => void;
 }
 
@@ -56,6 +59,8 @@ function matchesGroup(product: Product, group: GroupFilter): boolean {
 export const AllDrinksPage: React.FC<AllDrinksPageProps> = ({
   products,
   onOpenModal,
+  onAddToCart,
+  ageStatus,
   onBackHome,
 }) => {
   const [query, setQuery] = useState('');
@@ -298,39 +303,18 @@ export const AllDrinksPage: React.FC<AllDrinksPageProps> = ({
           </div>
         </div>
 
-        {/* Grade de Produtos — limpa, apenas imagem, nome e valor */}
+        {/* Grade de Produtos — apenas imagem, título, valor, quantidade e carrinho */}
         {visibleProducts.length > 0 ? (
           <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
             {visibleProducts.map((product) => (
-              <article
+              <MinimalProductCard
                 key={product.id}
-                onClick={() => onOpenModal(product)}
-                className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-[#E61E43]/50 hover:shadow-xl hover:shadow-[#0B1E3D]/10"
-              >
-                <div className="aspect-[4/3] w-full overflow-hidden bg-slate-50">
-                  <img
-                    src={product.image}
-                    alt={product.name}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-                <div className="flex flex-1 flex-col justify-between p-4">
-                  <h2 className="font-display text-base font-bold leading-snug text-[#0B1E3D] line-clamp-2 transition-colors group-hover:text-[#E61E43]">
-                    {product.name}
-                  </h2>
-                  <div className="mt-3 flex items-baseline gap-2">
-                    <span className="font-display text-lg font-extrabold text-[#E61E43]">
-                      {formatCurrency(product.price)}
-                    </span>
-                    {product.originalPrice && product.originalPrice > product.price && (
-                      <span className="text-xs font-medium text-slate-400 line-through">
-                        {formatCurrency(product.originalPrice)}
-                      </span>
-                    )}
-                  </div>
-                </div>
-              </article>
+                product={product}
+                onOpenModal={onOpenModal}
+                onAddToCart={onAddToCart}
+                isRestricted={ageStatus === 'underage' && product.isAlcoholic}
+                fullWidth
+              />
             ))}
           </div>
         ) : (

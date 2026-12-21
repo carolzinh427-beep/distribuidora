@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import type { Product } from '../types';
+import type { AgeStatus, Product } from '../types';
 import { MinimalProductCard } from './MinimalProductCard';
 
 interface HorizontalCategoryRowProps {
@@ -8,6 +8,8 @@ interface HorizontalCategoryRowProps {
   title: string;
   products: Product[];
   onOpenModal: (product: Product) => void;
+  onAddToCart: (product: Product, quantity: number) => void;
+  ageStatus: AgeStatus;
 }
 
 export const HorizontalCategoryRow: React.FC<HorizontalCategoryRowProps> = ({
@@ -15,6 +17,8 @@ export const HorizontalCategoryRow: React.FC<HorizontalCategoryRowProps> = ({
   title,
   products,
   onOpenModal,
+  onAddToCart,
+  ageStatus,
 }) => {
   const trackRef = useRef<HTMLDivElement>(null);
 
@@ -67,6 +71,8 @@ export const HorizontalCategoryRow: React.FC<HorizontalCategoryRowProps> = ({
               key={product.id}
               product={product}
               onOpenModal={onOpenModal}
+              onAddToCart={onAddToCart}
+              isRestricted={ageStatus === 'underage' && product.isAlcoholic}
             />
           ))}
         </div>

@@ -334,6 +334,8 @@ export function App() {
               title="Promoção da Semana"
               products={promoProducts}
               onOpenModal={setModalProduct}
+              onAddToCart={handleAddToCart}
+              ageStatus={ageStatus}
             />
             <AnimatedDivider />
 
@@ -343,6 +345,8 @@ export function App() {
               title="Cervejas"
               products={beerProducts}
               onOpenModal={setModalProduct}
+              onAddToCart={handleAddToCart}
+              ageStatus={ageStatus}
             />
             <AnimatedDivider />
 
@@ -352,6 +356,8 @@ export function App() {
               title="Destilados"
               products={spiritProducts}
               onOpenModal={setModalProduct}
+              onAddToCart={handleAddToCart}
+              ageStatus={ageStatus}
             />
             <AnimatedDivider />
 
@@ -361,6 +367,8 @@ export function App() {
               title="Sem Álcool"
               products={nonAlcoholicProducts}
               onOpenModal={setModalProduct}
+              onAddToCart={handleAddToCart}
+              ageStatus={ageStatus}
             />
             <AnimatedDivider />
 
@@ -370,6 +378,8 @@ export function App() {
               title="Sucos"
               products={juiceProducts}
               onOpenModal={setModalProduct}
+              onAddToCart={handleAddToCart}
+              ageStatus={ageStatus}
             />
             <AnimatedDivider />
 
@@ -379,6 +389,8 @@ export function App() {
               title="Águas"
               products={waterProducts}
               onOpenModal={setModalProduct}
+              onAddToCart={handleAddToCart}
+              ageStatus={ageStatus}
             />
 
             {/* Botão Ver Todas as Bebidas -> /bebidas */}
@@ -402,6 +414,8 @@ export function App() {
           <AllDrinksPage
             products={products}
             onOpenModal={setModalProduct}
+            onAddToCart={handleAddToCart}
+            ageStatus={ageStatus}
             onBackHome={() => navigate('/')}
           />
         )}
