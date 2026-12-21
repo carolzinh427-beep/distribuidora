@@ -2,14 +2,15 @@ import React, { useState } from 'react';
 import { Star, Mail, MessageCircle, Check, User } from 'lucide-react';
 import { STORE_INFO } from '../data/catalog';
 
+type DrinkVisualType = 'beer' | 'gin' | 'cocktail' | 'sparkling' | 'whisky';
+
 interface TestimonialItem {
   id: string;
   text: string;
   name: string;
   since: string;
-  accent: string;
   sleeveBg: string;
-  labelTag: string;
+  drinkType: DrinkVisualType;
 }
 
 const HOME_TESTIMONIALS: TestimonialItem[] = [
@@ -18,47 +19,135 @@ const HOME_TESTIMONIALS: TestimonialItem[] = [
     text: 'Excelente! Bebidas sempre geladas e entrega super pontual.',
     name: 'Felipe S.',
     since: 'Cliente desde 05/08/2025',
-    accent: '#E61E43',
     sleeveBg: 'bg-[#0B1E3D] text-white',
-    labelTag: '5.0 ★',
+    drinkType: 'beer',
   },
   {
     id: 't2',
     text: 'Tudo certo na compra e entrega, tudo muito rápido obrigado.',
     name: 'Flavio K.',
     since: 'Cliente desde 21/07/2025',
-    accent: '#0284C7',
     sleeveBg: 'bg-white text-[#0B1E3D]',
-    labelTag: 'RÁPIDO',
+    drinkType: 'gin',
   },
   {
     id: 't3',
     text: 'Chegou tudo direitinho e realmente rápido. Em menos de 1h.',
     name: 'José L.',
     since: 'Cliente desde 23/09/2025',
-    accent: '#E61E43',
     sleeveBg: 'bg-[#061226] text-white',
-    labelTag: 'GELADA',
+    drinkType: 'cocktail',
   },
   {
     id: 't4',
     text: 'Os combos salvam todo fim de semana! Preço justo e atendimento nota 10.',
     name: 'Marina R.',
     since: 'Cliente desde 12/04/2025',
-    accent: '#0B1E3D',
     sleeveBg: 'bg-white text-[#0B1E3D]',
-    labelTag: 'COMBOS',
+    drinkType: 'sparkling',
   },
   {
     id: 't5',
     text: 'Uso o Imperial Recorrente para o meu bar e nunca mais falhou reposição.',
     name: 'Rafael M.',
     since: 'Cliente desde 02/11/2024',
-    accent: '#E61E43',
     sleeveBg: 'bg-[#0B1E3D] text-white',
-    labelTag: 'PRO',
+    drinkType: 'whisky',
   },
 ];
+
+function PeekDrinkIllustration({ type }: { type: DrinkVisualType }) {
+  if (type === 'beer') {
+    return (
+      <svg viewBox="0 0 120 180" className="h-40 w-28 drop-shadow-xl" aria-hidden="true">
+        {/* Caneca de cerveja gelada */}
+        <path
+          d="M84 62 H100 C108 62 112 68 112 76 V116 C112 124 108 130 100 130 H84"
+          fill="none"
+          stroke="#CBD5E1"
+          strokeWidth="8"
+          strokeLinecap="round"
+        />
+        <rect x="24" y="48" width="64" height="106" rx="8" fill="#E2E8F0" stroke="#94A3B8" strokeWidth="3" />
+        <rect x="30" y="64" width="52" height="84" rx="4" fill="#F59E0B" />
+        {/* Espuma cremosa */}
+        <path
+          d="M22 52 C22 36 38 30 48 38 C56 26 78 28 84 42 C94 42 94 58 84 64 L26 64 C18 62 18 54 22 52 Z"
+          fill="#FFFFFF"
+          stroke="#E2E8F0"
+          strokeWidth="2"
+        />
+        <circle cx="44" cy="94" r="3" fill="#FEF3C7" opacity="0.85" />
+        <circle cx="62" cy="116" r="2.5" fill="#FEF3C7" opacity="0.85" />
+        <circle cx="52" cy="132" r="2" fill="#FEF3C7" opacity="0.85" />
+      </svg>
+    );
+  }
+
+  if (type === 'gin') {
+    return (
+      <svg viewBox="0 0 120 180" className="h-40 w-28 drop-shadow-xl" aria-hidden="true">
+        {/* Taça Balon Gin Tônica com limão e gelo */}
+        <line x1="72" y1="22" x2="54" y2="86" stroke="#E61E43" strokeWidth="4" strokeLinecap="round" />
+        <circle cx="80" cy="48" r="14" fill="#84CC16" stroke="#ECFCCB" strokeWidth="3" />
+        <path
+          d="M24 44 H96 C96 86 80 108 60 108 C40 108 24 86 24 44 Z"
+          fill="#E0F2FE"
+          stroke="#38BDF8"
+          strokeWidth="3"
+        />
+        <rect x="40" y="56" width="16" height="16" rx="3" fill="#FFFFFF" opacity="0.85" transform="rotate(-12 48 64)" />
+        <rect x="60" y="68" width="16" height="16" rx="3" fill="#FFFFFF" opacity="0.85" transform="rotate(14 68 76)" />
+        <line x1="60" y1="108" x2="60" y2="156" stroke="#94A3B8" strokeWidth="5" />
+        <ellipse cx="60" cy="158" rx="24" ry="6" fill="#CBD5E1" />
+      </svg>
+    );
+  }
+
+  if (type === 'cocktail') {
+    return (
+      <svg viewBox="0 0 120 180" className="h-40 w-28 drop-shadow-xl" aria-hidden="true">
+        {/* Taça Martini / Drink Vermelho vibrante */}
+        <line x1="78" y1="24" x2="58" y2="72" stroke="#FDE68A" strokeWidth="3" strokeLinecap="round" />
+        <circle cx="71" cy="42" r="7" fill="#16A34A" />
+        <polygon points="18,44 102,44 60,104" fill="#E61E43" stroke="#0B1E3D" strokeWidth="3" />
+        <polygon points="28,50 92,50 60,96" fill="#F43F5E" opacity="0.8" />
+        <line x1="60" y1="104" x2="60" y2="156" stroke="#0B1E3D" strokeWidth="5" />
+        <ellipse cx="60" cy="158" rx="24" ry="6" fill="#0B1E3D" />
+      </svg>
+    );
+  }
+
+  if (type === 'sparkling') {
+    return (
+      <svg viewBox="0 0 120 180" className="h-40 w-28 drop-shadow-xl" aria-hidden="true">
+        {/* Taça Flûte de Espumante com borbulhas */}
+        <path
+          d="M42 28 H78 L72 104 C70 112 50 112 48 104 Z"
+          fill="#FEF9C3"
+          stroke="#EAB308"
+          strokeWidth="3"
+        />
+        <circle cx="56" cy="54" r="2.5" fill="#FFFFFF" />
+        <circle cx="65" cy="70" r="2" fill="#FFFFFF" />
+        <circle cx="58" cy="86" r="2.5" fill="#FFFFFF" />
+        <circle cx="62" cy="42" r="2" fill="#FFFFFF" />
+        <line x1="60" y1="110" x2="60" y2="156" stroke="#94A3B8" strokeWidth="4.5" />
+        <ellipse cx="60" cy="158" rx="22" ry="5.5" fill="#CBD5E1" />
+      </svg>
+    );
+  }
+
+  // Whisky on the rocks
+  return (
+    <svg viewBox="0 0 120 180" className="h-40 w-28 drop-shadow-xl" aria-hidden="true">
+      <polygon points="24,58 96,58 88,150 32,150" fill="#F8FAFC" stroke="#94A3B8" strokeWidth="3" />
+      <polygon points="29,88 91,88 86,144 34,144" fill="#B45309" />
+      <rect x="44" y="96" width="26" height="26" rx="4" fill="#FDE68A" opacity="0.6" transform="rotate(-10 57 109)" />
+      <circle cx="76" cy="96" r="9" fill="#FB923C" opacity="0.9" />
+    </svg>
+  );
+}
 
 export const TestimonialsSection: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState<number>(2);
@@ -101,7 +190,7 @@ export const TestimonialsSection: React.FC = () => {
           </p>
         </div>
 
-        {/* Album Rail: Leque interativo de sleeves com disco oculto que desliza para fora */}
+        {/* Album Rail com Drinks saindo de dentro dos cards */}
         <div className="mt-10 flex items-center justify-start overflow-x-auto pb-8 pt-6 no-scrollbar md:justify-center md:overflow-visible">
           <div className="flex items-center px-4 md:px-0">
             {HOME_TESTIMONIALS.map((item, idx) => {
@@ -109,7 +198,6 @@ export const TestimonialsSection: React.FC = () => {
               const offset = idx - activeIndex;
               const isDarkSleeve = item.sleeveBg.includes('text-white');
 
-              // Rotação suave em leque quando não está focado
               const rotateDeg = isActive ? 0 : offset * 3.5;
               const translateY = isActive ? -14 : Math.abs(offset) * 6;
 
@@ -130,33 +218,19 @@ export const TestimonialsSection: React.FC = () => {
                     idx > 0 ? '-ml-10 sm:-ml-12 md:-ml-14' : ''
                   } ${isActive ? 'mx-4 sm:mx-8 md:mx-10' : ''}`}
                 >
-                  {/* Disco de vinil / bolacha escondida dentro da capa que desliza ao ativar */}
+                  {/* Drink estilizado escondido dentro do card que desliza para fora ao ativar */}
                   <div
                     aria-hidden="true"
-                    className={`pointer-events-none absolute top-1/2 right-0 flex h-[200px] w-[200px] -translate-y-1/2 items-center justify-center rounded-full bg-[#061226] shadow-xl ring-1 ring-white/15 transition-all duration-500 ease-out ${
+                    className={`pointer-events-none absolute top-1/2 right-0 -translate-y-1/2 transition-all duration-500 ease-out ${
                       isActive
-                        ? 'translate-x-14 opacity-100 sm:translate-x-16'
-                        : 'translate-x-2 opacity-60'
+                        ? 'translate-x-16 rotate-6 opacity-100 sm:translate-x-20'
+                        : 'translate-x-0 rotate-0 opacity-0'
                     }`}
-                    style={{
-                      backgroundImage:
-                        'repeating-radial-gradient(circle at center, #061226 0px, #061226 5px, #132C56 6px, #061226 7px)',
-                    }}
                   >
-                    <div
-                      className={`flex h-16 w-16 flex-col items-center justify-center rounded-full text-center text-white shadow-inner ${
-                        isActive ? 'animate-slow-spin' : ''
-                      }`}
-                      style={{ backgroundColor: item.accent }}
-                    >
-                      <span className="font-display text-[9px] font-black uppercase tracking-widest">
-                        {item.labelTag}
-                      </span>
-                      <span className="mt-0.5 h-2 w-2 rounded-full bg-[#061226]" />
-                    </div>
+                    <PeekDrinkIllustration type={item.drinkType} />
                   </div>
 
-                  {/* Capa (Sleeve) quadrada do depoimento */}
+                  {/* Capa quadrada do depoimento */}
                   <div
                     className={`relative z-10 flex h-full w-full flex-col justify-between border p-5 shadow-xl transition-colors duration-300 ${
                       item.sleeveBg
