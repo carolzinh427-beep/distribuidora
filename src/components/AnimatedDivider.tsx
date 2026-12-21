@@ -13,73 +13,77 @@ export const AnimatedDivider: React.FC<AnimatedDividerProps> = ({
 }) => {
   const isDark = variant === 'dark';
 
-  // Estilo 1 de líquido escorrendo (inspirado no recorte esquerdo da referência)
+  // Divider de líquido de ponta a ponta (sem margens laterais e sem bloco reto superior)
   if (dividerStyle === 'liquid') {
     return (
-      <div className="w-full overflow-hidden py-2" aria-hidden="true">
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <svg
-            viewBox="0 0 1200 68"
-            preserveAspectRatio="none"
-            className="h-10 w-full sm:h-12"
-          >
-            <path
-              d="M0,0 L1200,0 L1200,32 C1165,12 1135,44 1095,28 C1055,14 1020,56 975,44 C935,32 910,18 870,38 C830,58 795,24 750,36 C705,48 675,62 630,42 C585,22 545,48 500,32 C455,16 420,58 375,40 C330,22 295,12 255,34 C215,56 180,26 140,42 C100,58 65,24 30,46 C15,54 5,48 0,40 Z"
-              fill={isDark ? '#E61E43' : '#0B1E3D'}
-            />
-            <path
-              d="M0,0 L1200,0 L1200,10 C1050,18 920,6 760,14 C600,22 450,8 290,15 C150,21 60,10 0,14 Z"
-              fill="#E61E43"
-              opacity="0.85"
-            />
-          </svg>
-        </div>
+      <div className="w-full overflow-hidden leading-none" aria-hidden="true">
+        <svg
+          viewBox="0 0 1440 54"
+          preserveAspectRatio="none"
+          className="block h-8 w-full sm:h-11"
+        >
+          <path
+            d="M0,18 C45,4 85,40 135,24 C185,8 225,44 280,26 C335,8 380,48 440,28 C500,8 550,42 610,24 C670,6 715,50 775,30 C835,10 885,44 945,26 C1005,8 1055,46 1115,28 C1175,10 1225,48 1285,26 C1345,6 1395,38 1440,20 L1440,34 C1395,50 1345,20 1285,40 C1225,58 1175,24 1115,42 C1055,56 1005,22 945,40 C885,54 835,24 775,44 C715,58 670,20 610,38 C550,52 500,22 440,42 C380,58 335,22 280,40 C225,54 185,22 135,38 C85,52 45,18 0,32 Z"
+            fill={isDark ? '#E61E43' : '#0B1E3D'}
+          />
+          <path
+            d="M0,22 C90,10 180,36 270,22 C360,8 450,38 540,22 C630,6 720,36 810,22 C900,8 990,38 1080,22 C1170,6 1260,36 1350,22 C1395,15 1420,24 1440,22"
+            fill="none"
+            stroke="#E61E43"
+            strokeWidth="2.5"
+            opacity="0.85"
+          />
+        </svg>
       </div>
     );
   }
 
-  // Estilo 2 de líquido escorrendo (inspirado no recorte direito da referência, com ponta mais profunda)
+  // Segundo padrão orgânico de líquido escorrendo de ponta a ponta (sem topo reto)
   if (dividerStyle === 'liquid-alt') {
     return (
-      <div className="w-full overflow-hidden py-2" aria-hidden="true">
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <svg
-            viewBox="0 0 1200 72"
-            preserveAspectRatio="none"
-            className="h-10 w-full sm:h-12"
-          >
-            <path
-              d="M0,0 L1200,0 L1200,36 C1165,20 1135,68 1095,64 C1055,60 1030,22 985,34 C940,46 905,22 860,30 C815,38 780,54 735,36 C690,18 650,44 605,32 C560,20 520,58 475,44 C430,30 395,18 355,48 C315,62 280,24 235,38 C190,52 155,20 115,34 C75,48 45,16 0,28 Z"
-              fill={isDark ? '#E61E43' : '#0B1E3D'}
-            />
-            <path
-              d="M0,0 L1200,0 L1200,9 C1040,16 890,5 720,13 C550,21 380,6 210,14 C110,18 45,10 0,13 Z"
-              fill="#E61E43"
-              opacity="0.85"
-            />
-          </svg>
-        </div>
+      <div className="w-full overflow-hidden leading-none" aria-hidden="true">
+        <svg
+          viewBox="0 0 1440 58"
+          preserveAspectRatio="none"
+          className="block h-8 w-full sm:h-12"
+        >
+          <path
+            d="M0,20 C55,34 105,6 165,24 C225,42 270,12 330,30 C390,48 440,10 505,28 C570,46 620,12 685,32 C750,52 805,14 870,30 C935,46 990,8 1055,28 C1120,48 1175,16 1240,36 C1305,54 1370,12 1440,26 L1440,38 C1370,26 1305,64 1240,48 C1175,30 1120,58 1055,40 C990,22 935,56 870,42 C805,26 750,62 685,44 C620,26 570,56 505,40 C440,24 390,58 330,42 C270,26 225,52 165,36 C105,20 55,46 0,32 Z"
+            fill={isDark ? '#E61E43' : '#0B1E3D'}
+          />
+          <path
+            d="M0,25 C110,36 210,12 320,26 C430,40 540,12 660,28 C780,44 890,14 1010,28 C1130,42 1260,16 1440,30"
+            fill="none"
+            stroke="#E61E43"
+            strokeWidth="2.5"
+            opacity="0.85"
+          />
+        </svg>
       </div>
     );
   }
 
-  // Estilo copo de drink com ondas orgânicas (SEM linha reta)
+  // Divider em linha reta animada com o copo de drink ao centro
   return (
     <div
-      className={`mx-auto flex w-full items-center justify-center gap-3 ${
+      className={`mx-auto flex w-full items-center justify-center gap-3.5 ${
         compact ? 'max-w-xs py-2' : 'max-w-7xl px-4 py-3 sm:px-6 lg:px-8'
       }`}
       aria-hidden="true"
     >
-      <svg viewBox="0 0 260 18" fill="none" className="h-4 flex-1" preserveAspectRatio="none">
-        <path
-          d="M0,9 Q32,1 65,9 T130,9 T195,9 T260,9"
-          stroke={isDark ? 'rgba(255,255,255,0.45)' : '#0B1E3D'}
-          strokeWidth="2"
-          strokeLinecap="round"
-          opacity={isDark ? '0.7' : '0.35'}
+      <div
+        className={`relative h-[2px] flex-1 overflow-hidden ${
+          isDark ? 'bg-white/20' : 'bg-slate-200'
+        }`}
+      >
+        <div
+          className={`absolute inset-y-0 left-0 w-1/3 animate-divider-sweep ${
+            isDark
+              ? 'bg-gradient-to-r from-transparent via-[#E61E43] to-transparent'
+              : 'bg-gradient-to-r from-transparent via-[#E61E43] to-[#0B1E3D]'
+          }`}
         />
-      </svg>
+      </div>
 
       {/* Símbolo de copo de drink ao centro */}
       <svg
@@ -97,15 +101,19 @@ export const AnimatedDivider: React.FC<AnimatedDividerProps> = ({
         <circle cx="16.5" cy="9.5" r="1.3" fill={isDark ? '#FFFFFF' : '#0B1E3D'} stroke="none" />
       </svg>
 
-      <svg viewBox="0 0 260 18" fill="none" className="h-4 flex-1" preserveAspectRatio="none">
-        <path
-          d="M0,9 Q32,17 65,9 T130,9 T195,9 T260,9"
-          stroke={isDark ? 'rgba(255,255,255,0.45)' : '#0B1E3D'}
-          strokeWidth="2"
-          strokeLinecap="round"
-          opacity={isDark ? '0.7' : '0.35'}
+      <div
+        className={`relative h-[2px] flex-1 overflow-hidden ${
+          isDark ? 'bg-white/20' : 'bg-slate-200'
+        }`}
+      >
+        <div
+          className={`absolute inset-y-0 left-0 w-1/3 animate-divider-sweep ${
+            isDark
+              ? 'bg-gradient-to-r from-transparent via-[#E61E43] to-transparent'
+              : 'bg-gradient-to-r from-[#0B1E3D] via-[#E61E43] to-transparent'
+          }`}
         />
-      </svg>
+      </div>
     </div>
   );
 };
