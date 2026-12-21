@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ShoppingCart, Menu, X, User, PackageCheck, ChevronDown, Tag } from 'lucide-react';
+import { ShoppingCart, Menu, X, User, PackageCheck, ChevronDown, Tag, Briefcase } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { STORE_INFO } from '../data/catalog';
 import type { ActiveRoute, UserAccount } from '../types';
@@ -136,6 +136,20 @@ export const Header: React.FC<HeaderProps> = ({
                   className="inline-flex h-10 w-10 cursor-pointer items-center justify-center border border-[#E61E43] bg-[#E61E43]/15 text-[#F43F5E] transition hover:bg-[#E61E43] hover:text-white"
                 >
                   <Tag className="h-5 w-5" />
+                </button>
+
+                {/* Botão Pessoa Jurídica -> /fornecedor */}
+                <button
+                  type="button"
+                  onClick={() => onNavigate('/fornecedor')}
+                  className={`hidden xl:inline-flex cursor-pointer items-center gap-1.5 border px-3 py-2 text-xs font-bold transition ${
+                    activeRoute === '/fornecedor'
+                      ? 'border-[#E61E43] bg-[#E61E43] text-white'
+                      : 'border-[#E61E43] bg-transparent text-[#F43F5E] hover:bg-[#E61E43] hover:text-white'
+                  }`}
+                >
+                  <Briefcase className="h-4 w-4 shrink-0" />
+                  <span>Pessoa jurídica</span>
                 </button>
 
                 {/* Botão Dropdown Imperial Recorrente */}
@@ -280,6 +294,17 @@ export const Header: React.FC<HeaderProps> = ({
                 {item.label}
               </button>
             ))}
+
+            <button
+              type="button"
+              onClick={() => {
+                onNavigate('/fornecedor');
+                setMobileMenuOpen(false);
+              }}
+              className="w-full max-w-xs cursor-pointer border border-[#E61E43] bg-transparent px-6 py-4 text-center font-display text-base font-extrabold uppercase tracking-[0.14em] text-[#F43F5E] backdrop-blur-sm transition hover:bg-[#E61E43] hover:text-white"
+            >
+              Pessoa Jurídica
+            </button>
 
             <button
               type="button"
