@@ -123,4 +123,11 @@ export interface PromoSlide {
 
 export type AgeStatus = 'unverified' | 'adult' | 'underage';
 
-export type ActiveRoute = '/' | '/bebidas' | '/checkout' | '/conta' | '/fornecedor' | '/recorrente';
+export type ActiveRoute =
+  | '/'
+  | '/bebidas'
+  | '/checkout'
+  | '/conta'
+  | '/fornecedor'
+  | '/recorrente'
+  | `/artigos/${string}`;

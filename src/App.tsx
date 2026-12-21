@@ -24,6 +24,8 @@ import { AccountPage } from './components/AccountPage';
 import { SupplierSplitSection } from './components/SupplierSplitSection';
 import { SupplierPage } from './components/SupplierPage';
 import { RecurrentPage } from './components/RecurrentPage';
+import { ArticlesSection } from './components/ArticlesSection';
+import { ArticleDetailPage } from './components/ArticleDetailPage';
 import { MotoboySection } from './components/MotoboySection';
 import { ProductModal } from './components/ProductModal';
 import { PromoStoriesModal } from './components/PromoStoriesModal';
@@ -60,6 +62,7 @@ function getRouteFromLocation(): ActiveRoute {
   if (path === '/conta') return '/conta';
   if (path === '/fornecedor') return '/fornecedor';
   if (path === '/recorrente') return '/recorrente';
+  if (path.startsWith('/artigos/')) return path as ActiveRoute;
   return '/';
 }
 
@@ -408,6 +411,11 @@ export function App() {
             {/* Seção Fornecedora B2B (dividida na vertical mobile e desktop) */}
             <SupplierSplitSection onOpenQuestionnaire={() => navigate('/fornecedor')} />
 
+            <AnimatedDivider dividerStyle="drink" />
+
+            {/* Seção Artigos + Cadastro de E-mail para novidades */}
+            <ArticlesSection onNavigate={(route) => navigate(route)} />
+
             <AnimatedDivider dividerStyle="liquid" />
 
             {/* Seção Trabalhe como nosso Motoboy */}
@@ -441,6 +449,13 @@ export function App() {
           <RecurrentPage
             onBackHome={() => navigate('/')}
             onStartShopping={() => navigate('/bebidas')}
+          />
+        )}
+
+        {activeRoute.startsWith('/artigos/') && (
+          <ArticleDetailPage
+            slug={activeRoute.replace('/artigos/', '')}
+            onNavigate={(route) => navigate(route)}
           />
         )}
 
