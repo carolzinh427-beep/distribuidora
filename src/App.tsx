@@ -22,6 +22,7 @@ import { AllDrinksPage } from './components/AllDrinksPage';
 import { AccountPage } from './components/AccountPage';
 import { SupplierSplitSection } from './components/SupplierSplitSection';
 import { SupplierPage } from './components/SupplierPage';
+import { RecurrentPage } from './components/RecurrentPage';
 import { MotoboySection } from './components/MotoboySection';
 import { ProductModal } from './components/ProductModal';
 import { CartDrawer } from './components/CartDrawer';
@@ -56,6 +57,7 @@ function getRouteFromLocation(): ActiveRoute {
   if (path === '/checkout') return '/checkout';
   if (path === '/conta') return '/conta';
   if (path === '/fornecedor') return '/fornecedor';
+  if (path === '/recorrente') return '/recorrente';
   return '/';
 }
 
@@ -422,6 +424,13 @@ export function App() {
           <SupplierPage
             onSaveLead={handleSaveSupplierLead}
             onBackHome={() => navigate('/')}
+          />
+        )}
+
+        {activeRoute === '/recorrente' && (
+          <RecurrentPage
+            onBackHome={() => navigate('/')}
+            onStartShopping={() => navigate('/bebidas')}
           />
         )}
 

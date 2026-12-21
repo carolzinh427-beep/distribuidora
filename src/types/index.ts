@@ -112,4 +112,4 @@ export interface UserAccount {
 
 export type AgeStatus = 'unverified' | 'adult' | 'underage';
 
-export type ActiveRoute = '/' | '/bebidas' | '/checkout' | '/conta' | '/fornecedor';
+export type ActiveRoute = '/' | '/bebidas' | '/checkout' | '/conta' | '/fornecedor' | '/recorrente';

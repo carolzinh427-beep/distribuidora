@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ShoppingCart, Menu, X, User } from 'lucide-react';
+import { ShoppingCart, Menu, X, User, PackageCheck, ChevronDown } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { STORE_INFO } from '../data/catalog';
 import type { ActiveRoute, UserAccount } from '../types';
@@ -65,6 +65,7 @@ export const Header: React.FC<HeaderProps> = ({
   currentUser,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [recurrentMenuOpen, setRecurrentMenuOpen] = useState(false);
 
   useEffect(() => {
     if (mobileMenuOpen) {
@@ -123,7 +124,53 @@ export const Header: React.FC<HeaderProps> = ({
               </nav>
 
               {/* Ações Direita */}
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 sm:gap-3">
+                {/* Botão Dropdown Imperial Recorrente */}
+                <div className="relative hidden md:block">
+                  <button
+                    type="button"
+                    onClick={() => setRecurrentMenuOpen((v) => !v)}
+                    onBlur={() => setTimeout(() => setRecurrentMenuOpen(false), 180)}
+                    className="inline-flex cursor-pointer items-center gap-2 border border-white/15 bg-white/5 px-3 py-1.5 text-left transition hover:border-[#E61E43] hover:bg-white/10"
+                  >
+                    <PackageCheck className="h-5 w-5 shrink-0 text-[#E61E43]" />
+                    <span className="flex flex-col leading-tight">
+                      <span className="text-[10px] font-medium text-blue-200">Imperial</span>
+                      <span className="text-xs font-extrabold text-white">Recorrente</span>
+                    </span>
+                    <ChevronDown
+                      className={`h-4 w-4 text-blue-200 transition-transform ${
+                        recurrentMenuOpen ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+
+                  {recurrentMenuOpen && (
+                    <div className="absolute right-0 top-full z-50 mt-1 w-56 border border-slate-200 bg-white text-[#0B1E3D] shadow-2xl">
+                      <button
+                        type="button"
+                        onMouseDown={() => {
+                          onNavigate('/recorrente');
+                          setRecurrentMenuOpen(false);
+                        }}
+                        className="block w-full cursor-pointer border-b border-slate-100 px-4 py-3 text-left text-xs font-bold transition hover:bg-slate-50 hover:text-[#E61E43]"
+                      >
+                        Nosso serviço
+                      </button>
+                      <button
+                        type="button"
+                        onMouseDown={() => {
+                          onNavigate('/conta');
+                          setRecurrentMenuOpen(false);
+                        }}
+                        className="block w-full cursor-pointer px-4 py-3 text-left text-xs font-bold transition hover:bg-slate-50 hover:text-[#E61E43]"
+                      >
+                        Meus pedidos recorrentes
+                      </button>
+                    </div>
+                  )}
+                </div>
+
                 <button
                   type="button"
                   onClick={() => onNavigate('/conta')}
@@ -220,6 +267,17 @@ export const Header: React.FC<HeaderProps> = ({
                 {item.label}
               </button>
             ))}
+
+            <button
+              type="button"
+              onClick={() => {
+                onNavigate('/recorrente');
+                setMobileMenuOpen(false);
+              }}
+              className="w-full max-w-xs cursor-pointer border border-[#E61E43] bg-[#E61E43]/20 px-6 py-4 text-center font-display text-base font-extrabold uppercase tracking-[0.14em] text-white backdrop-blur-sm transition hover:bg-[#E61E43]"
+            >
+              Imperial Recorrente
+            </button>
 
             <button
               type="button"
