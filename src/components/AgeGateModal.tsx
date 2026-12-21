@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShieldAlert, CheckCircle2, Ban } from 'lucide-react';
+import { CheckCircle2, Ban } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 
 interface AgeGateModalProps {
@@ -22,16 +22,12 @@ export const AgeGateModal: React.FC<AgeGateModalProps> = ({
       aria-modal="true"
       aria-labelledby="age-gate-title"
     >
-      <div className="w-full max-w-md overflow-hidden rounded-3xl bg-white shadow-2xl ring-1 ring-white/10 animate-modal-content">
-        <div className="bg-gradient-to-br from-[#0B1E3D] via-[#0F274D] to-[#132C56] px-6 py-7 text-center text-white">
+      <div className="w-full max-w-md overflow-hidden bg-white shadow-2xl ring-1 ring-white/10 animate-modal-content">
+        <div className="bg-[#061226] px-6 py-7 text-center text-white">
           <div className="mb-4 flex justify-center">
             <BrandLogo variant="light" />
           </div>
-          <div className="mx-auto mb-3 inline-flex items-center gap-2 rounded-full bg-[#E61E43]/20 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-rose-200 ring-1 ring-[#E61E43]/50">
-            <ShieldAlert className="h-4 w-4 text-[#F43F5E]" />
-            Verificação Obrigatória (+18)
-          </div>
-          <h2 id="age-gate-title" className="font-display text-2xl font-extrabold tracking-tight">
+          <h2 id="age-gate-title" className="font-display text-2xl font-extrabold uppercase tracking-tight">
             Você tem 18 anos ou mais?
           </h2>
         </div>
@@ -49,7 +45,7 @@ export const AgeGateModal: React.FC<AgeGateModalProps> = ({
             <button
               type="button"
               onClick={onConfirmAdult}
-              className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#E61E43] px-5 py-3.5 text-sm font-bold text-white shadow-lg shadow-rose-600/25 transition-all hover:bg-[#C81235] active:scale-[0.98]"
+              className="flex w-full cursor-pointer items-center justify-center gap-2 bg-[#E61E43] px-5 py-3.5 text-sm font-bold text-white transition hover:bg-[#C81235]"
             >
               <CheckCircle2 className="h-5 w-5" />
               SIM, TENHO 18 ANOS OU MAIS
@@ -58,7 +54,7 @@ export const AgeGateModal: React.FC<AgeGateModalProps> = ({
             <button
               type="button"
               onClick={onConfirmUnderage}
-              className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-5 py-3 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100"
+              className="flex w-full cursor-pointer items-center justify-center gap-2 border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
             >
               <Ban className="h-4 w-4 text-slate-500" />
               Não, sou menor de 18 anos (ver apenas não alcoólicos)

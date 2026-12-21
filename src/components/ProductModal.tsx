@@ -56,14 +56,14 @@ export const ProductModal: React.FC<ProductModalProps> = ({
       aria-labelledby="product-modal-title"
     >
       <div
-        className="relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl bg-white shadow-2xl ring-1 ring-slate-200 animate-modal-content lg:flex-row"
+        className="relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden bg-white shadow-2xl ring-1 ring-slate-200 animate-modal-content lg:flex-row"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Fechar */}
         <button
           type="button"
           onClick={onClose}
-          className="absolute right-4 top-4 z-20 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white/95 text-[#0B1E3D] shadow-md transition hover:bg-[#E61E43] hover:text-white"
+          className="absolute right-4 top-4 z-20 flex h-10 w-10 cursor-pointer items-center justify-center bg-white/95 text-[#0B1E3D] shadow-md transition hover:bg-[#E61E43] hover:text-white"
           aria-label="Fechar detalhes do produto"
         >
           <X className="h-5 w-5" />
@@ -103,7 +103,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
           </div>
 
           {/* Ficha técnica dentro da descrição */}
-          <div className="mt-5 grid grid-cols-2 gap-3 rounded-2xl border border-slate-200/80 bg-slate-50 p-4 text-xs">
+          <div className="mt-5 grid grid-cols-2 gap-3 border border-slate-200 bg-slate-50 p-4 text-xs">
             <div>
               <p className="font-semibold text-slate-400">Origem</p>
               <p className="mt-0.5 font-bold text-[#0B1E3D]">{product.origin}</p>
@@ -166,11 +166,11 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                 </div>
               </div>
 
-              <div className="flex items-center gap-1 rounded-xl border border-slate-200 bg-slate-50 p-1">
+              <div className="flex items-center border border-slate-300 bg-white">
                 <button
                   type="button"
                   onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                  className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg bg-white text-[#0B1E3D] shadow-xs transition hover:bg-slate-100"
+                  className="flex h-10 w-10 cursor-pointer items-center justify-center text-[#0B1E3D] transition hover:bg-slate-100"
                   aria-label="Diminuir quantidade"
                 >
                   <Minus className="h-4 w-4" />
@@ -181,7 +181,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setQuantity((q) => q + 1)}
-                  className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg bg-white text-[#0B1E3D] shadow-xs transition hover:bg-slate-100"
+                  className="flex h-10 w-10 cursor-pointer items-center justify-center text-[#0B1E3D] transition hover:bg-slate-100"
                   aria-label="Aumentar quantidade"
                 >
                   <Plus className="h-4 w-4" />
@@ -194,12 +194,12 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                 <button
                   type="button"
                   disabled
-                  className="flex w-full items-center justify-center rounded-xl bg-slate-200 py-4 text-sm font-bold text-slate-500 cursor-not-allowed"
+                  className="flex w-full items-center justify-center bg-slate-200 py-4 text-sm font-bold text-slate-500 cursor-not-allowed"
                 >
                   Produto indisponível
                 </button>
               ) : isRestricted ? (
-                <div className="flex items-center justify-center gap-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3.5 text-xs font-bold text-amber-900">
+                <div className="flex items-center justify-center gap-2 border border-amber-200 bg-amber-50 px-4 py-3.5 text-xs font-bold text-amber-900">
                   <Lock className="h-4 w-4 text-amber-600" />
                   Venda proibida para menores de 18 anos.
                 </div>
@@ -207,7 +207,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                 <button
                   type="button"
                   onClick={handleConfirmAdd}
-                  className="flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-xl bg-[#E61E43] px-6 py-4 text-sm font-extrabold uppercase tracking-wide text-white shadow-lg shadow-rose-600/25 transition-all hover:bg-[#C81235] active:scale-[0.98]"
+                  className="flex w-full cursor-pointer items-center justify-center gap-2.5 bg-[#E61E43] px-6 py-4 text-sm font-extrabold uppercase tracking-wide text-white shadow-lg transition-all hover:bg-[#C81235] active:scale-[0.98]"
                 >
                   <ShoppingCart className="h-5 w-5" />
                   ADICIONAR AO CARRINHO • {formatCurrency(totalPrice)}

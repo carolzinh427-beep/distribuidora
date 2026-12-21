@@ -35,10 +35,10 @@ export const HorizontalCategoryRow: React.FC<HorizontalCategoryRowProps> = ({
   };
 
   return (
-    <section id={id} className="scroll-mt-28 bg-white py-10">
+    <section id={id} className="scroll-mt-24 bg-white py-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-6 flex items-center justify-between gap-4">
-          <h2 className="font-display text-2xl font-black tracking-tight text-[#0B1E3D] sm:text-3xl">
+          <h2 className="font-display text-2xl font-black uppercase tracking-tight text-[#0B1E3D] sm:text-3xl">
             {title}
           </h2>
 
@@ -47,7 +47,7 @@ export const HorizontalCategoryRow: React.FC<HorizontalCategoryRowProps> = ({
               type="button"
               onClick={() => scrollByAmount('left')}
               aria-label={`Ver itens anteriores de ${title}`}
-              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white text-[#0B1E3D] shadow-xs transition hover:border-[#E61E43] hover:bg-[#E61E43] hover:text-white"
+              className="flex h-10 w-10 cursor-pointer items-center justify-center border border-slate-300 bg-white text-[#0B1E3D] transition hover:border-[#E61E43] hover:bg-[#E61E43] hover:text-white"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
@@ -55,7 +55,7 @@ export const HorizontalCategoryRow: React.FC<HorizontalCategoryRowProps> = ({
               type="button"
               onClick={() => scrollByAmount('right')}
               aria-label={`Passar para o lado em ${title}`}
-              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white text-[#0B1E3D] shadow-xs transition hover:border-[#E61E43] hover:bg-[#E61E43] hover:text-white"
+              className="flex h-10 w-10 cursor-pointer items-center justify-center border border-slate-300 bg-white text-[#0B1E3D] transition hover:border-[#E61E43] hover:bg-[#E61E43] hover:text-white"
             >
               <ChevronRight className="h-5 w-5" />
             </button>

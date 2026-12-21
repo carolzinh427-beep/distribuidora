@@ -8,6 +8,7 @@ import type {
   Coupon,
   OrderRecord,
   Product,
+  SupplierLead,
   UserAccount,
 } from './types';
 import { AgeGateModal } from './components/AgeGateModal';
@@ -17,6 +18,9 @@ import { HorizontalCategoryRow } from './components/HorizontalCategoryRow';
 import { AnimatedDivider } from './components/AnimatedDivider';
 import { AllDrinksPage } from './components/AllDrinksPage';
 import { AccountPage } from './components/AccountPage';
+import { SupplierSplitSection } from './components/SupplierSplitSection';
+import { SupplierPage } from './components/SupplierPage';
+import { MotoboySection } from './components/MotoboySection';
 import { ProductModal } from './components/ProductModal';
 import { CartDrawer } from './components/CartDrawer';
 import { CheckoutPage } from './components/CheckoutPage';
@@ -28,6 +32,7 @@ const STORAGE_KEYS = {
   CART: 'imperial_bebidas_cart_v2',
   COUPON: 'imperial_bebidas_coupon_v2',
   ADMIN_COUPONS: 'imperial_admin_coupons',
+  SUPPLIER_LEADS: 'imperial_admin_supplier_leads',
   AGE: 'imperial_bebidas_age_v2',
   USERS: 'imperial_bebidas_users_v1',
   SESSION: 'imperial_bebidas_session_v1',
@@ -48,6 +53,7 @@ function getRouteFromLocation(): ActiveRoute {
   if (path === '/bebidas') return '/bebidas';
   if (path === '/checkout') return '/checkout';
   if (path === '/conta') return '/conta';
+  if (path === '/fornecedor') return '/fornecedor';
   return '/';
 }
 
@@ -128,7 +134,7 @@ export function App() {
     }, 2600);
   };
 
-  // Seções da Home em linhas horizontais
+  // 3 Seções da Home: Promoções da Semana, Cervejas e Destilados
   const promoProducts = useMemo(
     () =>
       products.filter(
@@ -142,21 +148,6 @@ export function App() {
   );
   const spiritProducts = useMemo(
     () => products.filter((p) => ['vodkas', 'whiskys', 'gin'].includes(p.category)),
-    [products]
-  );
-  const nonAlcoholicProducts = useMemo(
-    () =>
-      products.filter((p) =>
-        ['refrigerantes', 'energeticos', 'gelo-acessorios'].includes(p.category)
-      ),
-    [products]
-  );
-  const juiceProducts = useMemo(
-    () => products.filter((p) => p.category === 'sucos'),
-    [products]
-  );
-  const waterProducts = useMemo(
-    () => products.filter((p) => p.category === 'aguas'),
     [products]
   );
 
@@ -200,7 +191,6 @@ export function App() {
     setCart((prev) => prev.filter((i) => i.product.id !== productId));
   };
 
-  // Lê cupons cadastrados no futuro painel admin (localStorage) + cupons base
   const handleApplyCoupon = (rawCode: string): { ok: boolean; message: string } => {
     const code = rawCode.trim().toUpperCase();
     const adminCoupons = loadFromStorage<Coupon[]>(STORAGE_KEYS.ADMIN_COUPONS, []);
@@ -221,7 +211,12 @@ export function App() {
     return { ok: true, message: `Cupom ${found.code} aplicado!` };
   };
 
-  // Conta de usuário (Login / Cadastro / Salvar Pedido / Comprar de Novo)
+  const handleSaveSupplierLead = (lead: SupplierLead) => {
+    const existing = loadFromStorage<SupplierLead[]>(STORAGE_KEYS.SUPPLIER_LEADS, []);
+    localStorage.setItem(STORAGE_KEYS.SUPPLIER_LEADS, JSON.stringify([lead, ...existing]));
+    showToast('Questionário salvo e enviado!');
+  };
+
   const handleRegister = (data: {
     fullName: string;
     email: string;
@@ -322,16 +317,12 @@ export function App() {
       <main className="flex-1 bg-white">
         {activeRoute === '/' && (
           <>
-            <HeroBanner
-              onShopNow={() =>
-                document.getElementById('promocao')?.scrollIntoView({ behavior: 'smooth' })
-              }
-            />
+            <HeroBanner />
 
-            {/* 1. Promoção da Semana */}
+            {/* 1. Promoções da Semana */}
             <HorizontalCategoryRow
               id="promocao"
-              title="Promoção da Semana"
+              title="Promoções da Semana"
               products={promoProducts}
               onOpenModal={setModalProduct}
               onAddToCart={handleAddToCart}
@@ -359,53 +350,31 @@ export function App() {
               onAddToCart={handleAddToCart}
               ageStatus={ageStatus}
             />
-            <AnimatedDivider />
 
-            {/* 4. Sem Álcool */}
-            <HorizontalCategoryRow
-              id="sem-alcool"
-              title="Sem Álcool"
-              products={nonAlcoholicProducts}
-              onOpenModal={setModalProduct}
-              onAddToCart={handleAddToCart}
-              ageStatus={ageStatus}
-            />
-            <AnimatedDivider />
-
-            {/* 5. Sucos */}
-            <HorizontalCategoryRow
-              id="sucos"
-              title="Sucos"
-              products={juiceProducts}
-              onOpenModal={setModalProduct}
-              onAddToCart={handleAddToCart}
-              ageStatus={ageStatus}
-            />
-            <AnimatedDivider />
-
-            {/* 6. Águas */}
-            <HorizontalCategoryRow
-              id="aguas"
-              title="Águas"
-              products={waterProducts}
-              onOpenModal={setModalProduct}
-              onAddToCart={handleAddToCart}
-              ageStatus={ageStatus}
-            />
-
-            {/* Botão Ver Todas as Bebidas -> /bebidas */}
-            <div className="bg-white py-12 text-center">
+            {/* Botão Ver Catálogo Completo -> /bebidas */}
+            <div className="bg-white py-10 text-center">
               <button
                 type="button"
                 onClick={() => navigate('/bebidas')}
-                className="cursor-pointer rounded-2xl bg-[#E61E43] px-10 py-4 text-sm font-extrabold uppercase tracking-widest text-white shadow-lg shadow-rose-600/25 transition-all hover:bg-[#C81235] hover:-translate-y-0.5 active:scale-[0.98]"
+                className="cursor-pointer bg-[#E61E43] px-10 py-4 text-xs font-extrabold uppercase tracking-widest text-white shadow-lg transition hover:bg-[#C81235]"
               >
-                Ver todas as bebidas
+                Ver Catálogo Completo
               </button>
             </div>
 
             <AnimatedDivider />
 
+            {/* Seção Fornecedora B2B (dividida na vertical mobile e desktop) */}
+            <SupplierSplitSection onOpenQuestionnaire={() => navigate('/fornecedor')} />
+
+            <AnimatedDivider />
+
+            {/* Seção Trabalhe como nosso Motoboy */}
+            <MotoboySection />
+
+            <AnimatedDivider />
+
+            {/* Localização */}
             <LocationSection />
           </>
         )}
@@ -416,6 +385,13 @@ export function App() {
             onOpenModal={setModalProduct}
             onAddToCart={handleAddToCart}
             ageStatus={ageStatus}
+            onBackHome={() => navigate('/')}
+          />
+        )}
+
+        {activeRoute === '/fornecedor' && (
+          <SupplierPage
+            onSaveLead={handleSaveSupplierLead}
             onBackHome={() => navigate('/')}
           />
         )}
@@ -471,7 +447,7 @@ export function App() {
       <WhatsAppButton />
 
       {toastMessage && (
-        <div className="fixed bottom-20 left-1/2 z-[75] flex -translate-x-1/2 items-center gap-2 rounded-full bg-[#0B1E3D] px-5 py-3 text-xs font-bold text-white shadow-2xl animate-modal-content">
+        <div className="fixed bottom-20 left-1/2 z-[75] flex -translate-x-1/2 items-center gap-2 bg-[#0B1E3D] px-5 py-3 text-xs font-bold text-white shadow-2xl animate-modal-content">
           <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
           <span>{toastMessage}</span>
         </div>

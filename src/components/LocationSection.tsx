@@ -22,7 +22,7 @@ export const LocationSection: React.FC = () => {
 
         <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Mapa Ilustrativo */}
-          <div className="relative flex min-h-[340px] flex-col justify-between overflow-hidden rounded-3xl border border-slate-200 bg-[#0B1E3D] shadow-lg lg:col-span-7">
+          <div className="relative flex min-h-[340px] flex-col justify-between overflow-hidden border border-slate-200 bg-[#0B1E3D] shadow-lg lg:col-span-7">
             <svg
               viewBox="0 0 800 500"
               className="absolute inset-0 h-full w-full object-cover opacity-35"
@@ -51,16 +51,16 @@ export const LocationSection: React.FC = () => {
             </svg>
 
             <div className="relative z-10 flex items-center justify-between p-5">
-              <span className="rounded-lg bg-white/15 px-3 py-1 text-xs font-bold text-white backdrop-blur-sm">
+              <span className="bg-white/15 px-3 py-1 text-xs font-bold text-white backdrop-blur-sm">
                 Mapa Ilustrativo — Endereço Demonstrativo
               </span>
             </div>
 
             <div className="relative z-10 flex flex-col items-center justify-center px-6 py-8 text-center">
-              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#E61E43] text-white shadow-xl ring-4 ring-white/20">
+              <div className="flex h-14 w-14 items-center justify-center bg-[#E61E43] text-white shadow-xl ring-4 ring-white/20">
                 <MapPin className="h-7 w-7" />
               </div>
-              <div className="mt-4 rounded-2xl bg-[#061226]/90 px-5 py-3.5 text-white shadow-xl backdrop-blur-md">
+              <div className="mt-4 bg-[#061226]/90 px-5 py-3.5 text-white shadow-xl backdrop-blur-md">
                 <p className="font-display text-base font-extrabold sm:text-lg">
                   {STORE_INFO.demoAddress}
                 </p>
@@ -77,9 +77,9 @@ export const LocationSection: React.FC = () => {
 
           {/* Informações */}
           <div className="flex flex-col gap-5 lg:col-span-5">
-            <div className="rounded-2xl border border-slate-200 bg-white p-6">
+            <div className="border border-slate-200 bg-white p-6">
               <div className="flex items-start gap-3.5">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#0B1E3D] text-white">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center bg-[#0B1E3D] text-white">
                   <MapPin className="h-5 w-5" />
                 </div>
                 <div>
@@ -96,9 +96,9 @@ export const LocationSection: React.FC = () => {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-white p-6">
+            <div className="border border-slate-200 bg-white p-6">
               <div className="flex items-start gap-3.5">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E61E43] text-white">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center bg-[#E61E43] text-white">
                   <Clock className="h-5 w-5" />
                 </div>
                 <div className="w-full">
@@ -120,9 +120,9 @@ export const LocationSection: React.FC = () => {
               </div>
             </div>
 
-            <div className="rounded-2xl bg-[#0B1E3D] p-6 text-white">
+            <div className="bg-[#0B1E3D] p-6 text-white">
               <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-500 text-white">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center bg-emerald-500 text-white">
                   <Phone className="h-5 w-5" />
                 </div>
                 <div>
@@ -136,7 +136,7 @@ export const LocationSection: React.FC = () => {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-4 py-3 text-sm font-extrabold text-white transition hover:bg-emerald-600"
+                className="mt-4 flex w-full items-center justify-center gap-2 bg-emerald-500 px-4 py-3 text-sm font-extrabold uppercase tracking-wider text-white transition hover:bg-emerald-600"
               >
                 <MessageCircle className="h-4 w-4" />
                 Falar pelo WhatsApp

@@ -9,19 +9,19 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ variant = 'light', compact
   const isLight = variant === 'light';
 
   return (
-    <div className="inline-flex items-center gap-3 select-none">
+    <div className="inline-flex items-center gap-2.5 select-none">
       <img
         src="/images/logo.jpg"
         alt="Distribuidora Imperial"
-        className="h-11 w-14 shrink-0 rounded-xl object-cover shadow-md ring-1 ring-white/15"
+        className="h-11 w-14 shrink-0 object-contain mix-blend-lighten"
       />
       {!compact && (
         <span
-          className={`font-display text-lg sm:text-xl font-extrabold tracking-tight ${
+          className={`font-brand text-xs sm:text-sm font-bold uppercase tracking-[0.16em] ${
             isLight ? 'text-white' : 'text-[#0B1E3D]'
           }`}
         >
-          DISTRIBUIDORA <span className="text-[#E61E43]">IMPERIAL</span>
+          Distribuidora <span className="text-[#E61E43]">Imperial</span>
         </span>
       )}
     </div>
