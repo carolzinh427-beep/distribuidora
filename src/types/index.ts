@@ -110,6 +110,17 @@ export interface UserAccount {
   orders: OrderRecord[];
 }
 
+export interface PromoSlide {
+  id: string;
+  title: string;
+  highlight: string;
+  subtitle: string;
+  ctaLabel: string;
+  ctaRoute: ActiveRoute;
+  couponCode?: string;
+  imageUrl?: string;
+}
+
 export type AgeStatus = 'unverified' | 'adult' | 'underage';
 
 export type ActiveRoute = '/' | '/bebidas' | '/checkout' | '/conta' | '/fornecedor' | '/recorrente';

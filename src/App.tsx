@@ -25,6 +25,7 @@ import { SupplierPage } from './components/SupplierPage';
 import { RecurrentPage } from './components/RecurrentPage';
 import { MotoboySection } from './components/MotoboySection';
 import { ProductModal } from './components/ProductModal';
+import { PromoStoriesModal } from './components/PromoStoriesModal';
 import { CartDrawer } from './components/CartDrawer';
 import { CheckoutPage } from './components/CheckoutPage';
 import { LocationSection } from './components/LocationSection';
@@ -82,6 +83,7 @@ export function App() {
 
   const [showAgeGate, setShowAgeGate] = useState<boolean>(() => ageStatus === 'unverified');
   const [modalProduct, setModalProduct] = useState<Product | null>(null);
+  const [promoStoriesOpen, setPromoStoriesOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
@@ -328,6 +330,7 @@ export function App() {
       <Header
         cartCount={totalCartItems}
         onOpenCart={() => setCartOpen(true)}
+        onOpenPromos={() => setPromoStoriesOpen(true)}
         activeRoute={activeRoute}
         onNavigate={navigate}
         currentUser={currentUser}
@@ -465,6 +468,12 @@ export function App() {
         onClose={() => setModalProduct(null)}
         onAddToCart={handleAddToCart}
         isRestricted={Boolean(modalProduct?.isAlcoholic && ageStatus === 'underage')}
+      />
+
+      <PromoStoriesModal
+        isOpen={promoStoriesOpen}
+        onClose={() => setPromoStoriesOpen(false)}
+        onNavigate={(route) => navigate(route)}
       />
 
       <CartDrawer

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ShoppingCart, Menu, X, User, PackageCheck, ChevronDown } from 'lucide-react';
+import { ShoppingCart, Menu, X, User, PackageCheck, ChevronDown, Tag } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { STORE_INFO } from '../data/catalog';
 import type { ActiveRoute, UserAccount } from '../types';
@@ -7,6 +7,7 @@ import type { ActiveRoute, UserAccount } from '../types';
 interface HeaderProps {
   cartCount: number;
   onOpenCart: () => void;
+  onOpenPromos: () => void;
   activeRoute: ActiveRoute;
   onNavigate: (route: ActiveRoute, sectionId?: string) => void;
   currentUser: UserAccount | null;
@@ -60,6 +61,7 @@ function DrinkLineArt({ type }: { type: string }) {
 export const Header: React.FC<HeaderProps> = ({
   cartCount,
   onOpenCart,
+  onOpenPromos,
   activeRoute,
   onNavigate,
   currentUser,
@@ -125,6 +127,17 @@ export const Header: React.FC<HeaderProps> = ({
 
               {/* Ações Direita */}
               <div className="flex items-center gap-2 sm:gap-3">
+                {/* Botão de Cupom / Promoções em destaque */}
+                <button
+                  type="button"
+                  onClick={onOpenPromos}
+                  aria-label="Ver promoções e cupons"
+                  title="Promoções e Cupons"
+                  className="inline-flex h-10 w-10 cursor-pointer items-center justify-center border border-[#E61E43] bg-[#E61E43]/15 text-[#F43F5E] transition hover:bg-[#E61E43] hover:text-white"
+                >
+                  <Tag className="h-5 w-5" />
+                </button>
+
                 {/* Botão Dropdown Imperial Recorrente */}
                 <div className="relative hidden md:block">
                   <button
