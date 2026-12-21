@@ -68,6 +68,25 @@
   100% { transform: translateX(320%); }
 }
 
+@keyframes drinkFloatFade {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.92) rotate(-6deg);
+  }
+  25% {
+    opacity: 0.11;
+    transform: translateY(0px) scale(1) rotate(0deg);
+  }
+  65% {
+    opacity: 0.09;
+    transform: translateY(-10px) scale(1.04) rotate(5deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-22px) scale(0.94) rotate(8deg);
+  }
+}
+
 .animate-modal-backdrop {
   animation: modalFadeIn 0.22s ease-out forwards;
 }
@@ -82,4 +101,9 @@
 
 .animate-divider-sweep {
   animation: dividerSweep 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-drink-ghost {
+  opacity: 0;
+  animation: drinkFloatFade 7s ease-in-out infinite;
 }

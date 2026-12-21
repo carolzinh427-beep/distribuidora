@@ -1,5 +1,5 @@
 import React from 'react';
-import { MapPin, Clock, Phone, MessageCircle } from 'lucide-react';
+import { Mail, Phone, MessageCircle, Clock } from 'lucide-react';
 import { STORE_INFO } from '../data/catalog';
 import { AnimatedDivider } from './AnimatedDivider';
 
@@ -7,141 +7,111 @@ export const LocationSection: React.FC = () => {
   const whatsappUrl = `https://wa.me/${STORE_INFO.whatsappNumber}?text=${encodeURIComponent(
     STORE_INFO.whatsappMessage
   )}`;
+  const contactEmail = 'contato@distribuidoraimperial.com.br';
+  const landlineDisplay = '(27) 3000-0000';
 
   return (
-    <section id="localizacao" className="scroll-mt-24 bg-white py-14 sm:py-20">
+    <section id="localizacao" className="scroll-mt-24 bg-white py-14 sm:py-18">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Título Localização */}
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="font-display text-3xl font-black tracking-tight text-[#0B1E3D] sm:text-4xl">
-            Localização e Horários
+          <h2 className="font-display text-3xl font-black uppercase tracking-tight text-[#0B1E3D] sm:text-4xl">
+            Localização
           </h2>
           <div className="mx-auto mt-4 max-w-xs">
             <AnimatedDivider compact />
           </div>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
-          {/* Mapa Ilustrativo */}
-          <div className="relative flex min-h-[340px] flex-col justify-between overflow-hidden border border-slate-200 bg-[#0B1E3D] shadow-lg lg:col-span-7">
-            <svg
-              viewBox="0 0 800 500"
-              className="absolute inset-0 h-full w-full object-cover opacity-35"
-              aria-hidden="true"
-            >
-              <defs>
-                <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
-                  <path
-                    d="M 60 0 L 0 0 0 60"
-                    fill="none"
-                    stroke="#60A5FA"
-                    strokeWidth="0.7"
-                    opacity="0.35"
-                  />
-                </pattern>
-              </defs>
-              <rect width="800" height="500" fill="url(#grid)" />
-              <path
-                d="M 0 380 Q 180 330 340 390 T 680 350 L 800 370 L 800 500 L 0 500 Z"
-                fill="#1E3A8A"
-                opacity="0.55"
-              />
-              <path d="M 60 120 L 740 240" stroke="#93C5FD" strokeWidth="5" opacity="0.5" />
-              <path d="M 220 40 L 420 440" stroke="#93C5FD" strokeWidth="4" opacity="0.4" />
-              <circle cx="400" cy="215" r="120" fill="#E61E43" opacity="0.14" stroke="#F43F5E" strokeWidth="1.5" strokeDasharray="6 6" />
-            </svg>
+        {/* Google Maps Integrado */}
+        <div className="mt-10 overflow-hidden border border-slate-300 bg-slate-100 shadow-md">
+          <iframe
+            title="Mapa de Localização - Distribuidora Imperial"
+            src="https://maps.google.com/maps?q=Vit%C3%B3ria,+ES,+Brasil&t=&z=14&ie=UTF8&iwloc=&output=embed"
+            className="h-[340px] w-full sm:h-[400px]"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
+        </div>
 
-            <div className="relative z-10 flex items-center justify-between p-5">
-              <span className="bg-white/15 px-3 py-1 text-xs font-bold text-white backdrop-blur-sm">
-                Mapa Ilustrativo — Endereço Demonstrativo
-              </span>
+        {/* Horários compacto logo abaixo da localização */}
+        <div className="mt-6 border border-slate-200 bg-white px-5 py-4">
+          <div className="flex flex-col items-start justify-between gap-3 md:flex-row md:items-center">
+            <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#0B1E3D]">
+              <Clock className="h-4 w-4 text-[#E61E43]" />
+              Horários de Funcionamento
             </div>
-
-            <div className="relative z-10 flex flex-col items-center justify-center px-6 py-8 text-center">
-              <div className="flex h-14 w-14 items-center justify-center bg-[#E61E43] text-white shadow-xl ring-4 ring-white/20">
-                <MapPin className="h-7 w-7" />
-              </div>
-              <div className="mt-4 bg-[#061226]/90 px-5 py-3.5 text-white shadow-xl backdrop-blur-md">
-                <p className="font-display text-base font-extrabold sm:text-lg">
-                  {STORE_INFO.demoAddress}
-                </p>
-                <p className="mt-1 text-xs text-blue-200/80">
-                  Endereço fictício apenas para demonstração.
-                </p>
-              </div>
-            </div>
-
-            <div className="relative z-10 border-t border-white/10 bg-[#061226]/70 px-5 py-3 text-xs text-blue-100">
-              Vitória - ES
+            <div className="flex flex-wrap gap-x-6 gap-y-1.5 text-xs text-slate-600">
+              {STORE_INFO.hours.map((item) => (
+                <span key={item.days}>
+                  <strong className="text-[#0B1E3D]">{item.days}:</strong> {item.time}
+                </span>
+              ))}
             </div>
           </div>
+        </div>
 
-          {/* Informações */}
-          <div className="flex flex-col gap-5 lg:col-span-5">
-            <div className="border border-slate-200 bg-white p-6">
-              <div className="flex items-start gap-3.5">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center bg-[#0B1E3D] text-white">
-                  <MapPin className="h-5 w-5" />
-                </div>
-                <div>
-                  <h3 className="font-display text-lg font-bold text-[#0B1E3D]">
-                    Endereço Demonstrativo
-                  </h3>
-                  <p className="mt-1 text-sm font-semibold text-slate-800">
-                    {STORE_INFO.demoAddress}
-                  </p>
-                  <p className="mt-1 text-xs text-slate-500">
-                    Endereço fictício utilizado somente para demonstração.
-                  </p>
-                </div>
-              </div>
-            </div>
+        {/* Seção Contato: E-mail, Telefone Fixo e WhatsApp (sem exibir o número 27995019111) */}
+        <div id="contato" className="mt-12 scroll-mt-24">
+          <h3 className="text-center font-display text-2xl font-black uppercase tracking-tight text-[#0B1E3D]">
+            Contato
+          </h3>
+          <div className="mx-auto mt-3 max-w-[160px]">
+            <AnimatedDivider compact />
+          </div>
 
-            <div className="border border-slate-200 bg-white p-6">
-              <div className="flex items-start gap-3.5">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center bg-[#E61E43] text-white">
-                  <Clock className="h-5 w-5" />
-                </div>
-                <div className="w-full">
-                  <h3 className="font-display text-lg font-bold text-[#0B1E3D]">
-                    Horário de Funcionamento
-                  </h3>
-                  <ul className="mt-3 space-y-2 text-sm">
-                    {STORE_INFO.hours.map((item) => (
-                      <li
-                        key={item.days}
-                        className="flex items-center justify-between border-b border-slate-100 pb-1.5 last:border-0 last:pb-0"
-                      >
-                        <span className="text-slate-600">{item.days}</span>
-                        <span className="font-bold text-[#0B1E3D]">{item.time}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+          <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
+            {/* E-mail */}
+            <a
+              href={`mailto:${contactEmail}`}
+              className="flex items-center gap-4 border border-slate-200 bg-white p-5 transition hover:border-[#0B1E3D]"
+            >
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center bg-[#0B1E3D] text-white">
+                <Mail className="h-5 w-5" />
               </div>
-            </div>
+              <div className="min-w-0">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                  E-mail
+                </p>
+                <p className="truncate text-sm font-bold text-[#0B1E3D]">{contactEmail}</p>
+              </div>
+            </a>
 
-            <div className="bg-[#0B1E3D] p-6 text-white">
-              <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center bg-emerald-500 text-white">
-                  <Phone className="h-5 w-5" />
-                </div>
-                <div>
-                  <p className="text-xs font-semibold text-blue-200/80">WhatsApp</p>
-                  <p className="font-display text-xl font-extrabold text-white">
-                    {STORE_INFO.whatsappDisplay}
-                  </p>
-                </div>
+            {/* Telefone Fixo */}
+            <a
+              href="tel:+552730000000"
+              className="flex items-center gap-4 border border-slate-200 bg-white p-5 transition hover:border-[#0B1E3D]"
+            >
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center bg-[#E61E43] text-white">
+                <Phone className="h-5 w-5" />
               </div>
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-4 flex w-full items-center justify-center gap-2 bg-emerald-500 px-4 py-3 text-sm font-extrabold uppercase tracking-wider text-white transition hover:bg-emerald-600"
-              >
-                <MessageCircle className="h-4 w-4" />
-                Falar pelo WhatsApp
-              </a>
-            </div>
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                  Telefone Fixo
+                </p>
+                <p className="text-sm font-bold text-[#0B1E3D]">{landlineDisplay}</p>
+              </div>
+            </a>
+
+            {/* WhatsApp (botão de atendimento sem exibir o número) */}
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-4 border border-slate-200 bg-[#0B1E3D] p-5 text-white transition hover:bg-[#132C56]"
+            >
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center bg-emerald-600 text-white">
+                <MessageCircle className="h-5 w-5" />
+              </div>
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-wider text-blue-200/80">
+                  WhatsApp
+                </p>
+                <p className="text-sm font-extrabold uppercase tracking-wide text-white">
+                  Iniciar Atendimento
+                </p>
+              </div>
+            </a>
           </div>
         </div>
       </div>
